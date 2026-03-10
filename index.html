@@ -1,0 +1,4434 @@
+﻿<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 5: Hoạt động phòng không nhân dân | Giáo dục Quốc phòng</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Optimize font rendering */
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    :root {
+      --military-green: #1e3a2f;
+      --military-green-dark: #0d2818;
+      --military-green-light: #2d5a4d;
+
+      --dark-gray: #0f1319;
+      --medium-gray: #1a1f2e;
+      --light-gray: #3a4555;
+      --text-gray: #8a96b8;
+
+      --warning-red: #d32f2f;
+      --warning-red-light: #ff5252;
+      --alert-orange: #ff6f00;
+
+      --accent-blue: #42a5f5;
+      --accent-green: #26c6da;
+
+      --bg-primary: #0f1419;
+      --bg-secondary: #1a1f2e;
+      --text-primary: #ffffff;
+      --text-secondary: #e8f0ff;
+      --text-glow: 0 0 4px rgba(255, 255, 255, 0.5), 0 0 8px rgba(255, 255, 255, 0.3);
+
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 1.5rem;
+      --spacing-lg: 2rem;
+      --spacing-xl: 3rem;
+
+      --font-primary: 'Roboto', sans-serif;
+      --font-heading: 'Rajdhani', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: all 0.4s ease;
+    }
+
+    body.war-mode {
+      --accent-green: #dc2626;
+      --military-green: #7f1d1d;
+      --military-green-dark: #450a0a;
+      --military-green-light: #991b1b;
+    }
+
+    /* ===================================
+         DASHBOARD LAYOUT - Main Structure
+         =================================== */
+    .dashboard-wrapper {
+      display: flex;
+      width: 100%;
+      height: 100vh;
+      background-color: var(--bg-primary);
+    }
+
+    /* ===================================
+         SIDEBAR
+         =================================== */
+    .dashboard-sidebar {
+      width: 280px;
+      height: 100%;
+      background: linear-gradient(180deg, #0d2818 0%, #1a1f2e 50%, #0f1319 100%);
+      padding: var(--spacing-lg);
+      border-right: 2px solid rgba(38, 198, 218, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg);
+      overflow-y: auto;
+      box-shadow: 6px 0 20px rgba(0, 0, 0, 0.5), inset -2px 0 15px rgba(38, 198, 218, 0.05);
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding-bottom: var(--spacing-lg);
+      border-bottom: 2px solid rgba(38, 198, 218, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-logo:hover {
+      border-bottom-color: rgba(38, 198, 218, 0.5);
+    }
+
+    .sidebar-logo i {
+      font-size: 2rem;
+      color: var(--accent-green);
+      transition: all 0.3s ease;
+      text-shadow: 0 0 8px rgba(38, 198, 218, 0.5);
+    }
+
+    .sidebar-logo:hover i {
+      transform: scale(1.1) rotate(-10deg);
+      text-shadow: 0 0 16px rgba(38, 198, 218, 0.8);
+    }
+
+
+    .sidebar-logo h1 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 2px solid transparent;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(38, 198, 218, 0.3) 0%, transparent 70%);
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .nav-item:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .nav-item i {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-item:hover i {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    .nav-item:hover {
+      background-color: rgba(38, 198, 218, 0.1);
+      border-color: rgba(38, 198, 218, 0.5);
+      color: var(--accent-green);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--accent-green) 0%, #80deea 100%);
+      border-color: var(--accent-green);
+      color: #ffffff;
+      box-shadow: 0 0 25px rgba(38, 198, 218, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.1);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: var(--spacing-lg);
+      border-top: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .alert-status {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      background: linear-gradient(135deg, rgba(38, 198, 218, 0.15) 0%, rgba(38, 198, 218, 0.05) 100%);
+      padding: var(--spacing-md);
+      border-radius: 8px;
+      border: 2px solid rgba(38, 198, 218, 0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+      box-shadow: 0 0 12px var(--accent-green), inset 0 0 4px rgba(255, 255, 255, 0.3);
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.6;
+        transform: scale(1.1);
+      }
+    }
+
+    .status-info p {
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    .status-label {
+      color: var(--text-gray);
+    }
+
+    .status-value {
+      color: var(--accent-green);
+      font-weight: 600;
+      font-family: var(--font-heading);
+    }
+
+    /* ===================================
+         MAIN DASHBOARD AREA
+         =================================== */
+    .dashboard-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ===================================
+         TOP BAR
+         =================================== */
+    .dashboard-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--spacing-lg) var(--spacing-xl);
+      background: linear-gradient(90deg, rgba(13, 40, 24, 0.4) 0%, rgba(38, 198, 218, 0.05) 100%);
+      border-bottom: 2px solid rgba(38, 198, 218, 0.2);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .topbar-left {
+      flex: 1;
+    }
+
+    .topbar-title {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent-green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+    }
+
+    .topbar-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-gray);
+      margin: 0.3rem 0 0 0;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+    }
+
+    .time-display {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-sm) var(--spacing-md);
+      background: linear-gradient(135deg, rgba(38, 198, 218, 0.1) 0%, rgba(38, 198, 218, 0.05) 100%);
+      border-radius: 8px;
+      border: 2px solid rgba(38, 198, 218, 0.3);
+      color: var(--accent-green);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(38, 198, 218, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .time-display:hover {
+      border-color: rgba(38, 198, 218, 0.6);
+      box-shadow: 0 6px 16px rgba(38, 198, 218, 0.2);
+    }
+
+    .topbar-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: none;
+      background-color: rgba(38, 198, 218, 0.1);
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(38, 198, 218, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s ease, height 0.4s ease;
+    }
+
+    .topbar-btn:hover::before {
+      width: 80px;
+      height: 80px;
+    }
+
+    .topbar-btn:hover {
+      background: linear-gradient(135deg, var(--accent-green) 0%, #80deea 100%);
+      color: var(--dark-gray);
+      box-shadow: 0 8px 24px rgba(38, 198, 218, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* ===================================
+         CONTENT AREA WITH TABS
+         =================================== */
+    .dashboard-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--spacing-xl);
+      background-color: var(--bg-primary);
+    }
+
+    .tab-content {
+      display: none;
+      width: 100%;
+      height: 100%;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===================================
+         OVERVIEW TAB
+         =================================== */
+    .overview-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xl);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, rgba(42, 51, 62, 0.8) 0%, rgba(26, 31, 46, 0.8) 100%);
+      padding: var(--spacing-lg);
+      border-radius: 12px;
+      border: 2px solid rgba(38, 198, 218, 0.2);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(38, 198, 218, 0.5);
+      box-shadow: 0 12px 30px rgba(38, 198, 218, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      background: linear-gradient(135deg, rgba(38, 198, 218, 0.1) 0%, rgba(38, 198, 218, 0.05) 100%), linear-gradient(135deg, rgba(42, 51, 62, 0.9) 0%, rgba(26, 31, 46, 0.9) 100%);
+    }
+
+    .stat-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(38, 198, 218, 0.2) 0%, rgba(38, 198, 218, 0.1) 100%);
+      border: 2px solid rgba(38, 198, 218, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover .stat-icon {
+      transform: scale(1.1) rotate(5deg);
+      border-color: rgba(38, 198, 218, 0.6);
+      background: linear-gradient(135deg, rgba(38, 198, 218, 0.3) 0%, rgba(38, 198, 218, 0.2) 100%);
+    }
+
+    .stat-icon i {
+      font-size: 2rem;
+      color: var(--text-primary);
+    }
+
+    .stat-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #e0e8f0;
+      font-weight: 500;
+      text-shadow: var(--text-glow);
+    }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-shadow: var(--text-glow);
+    }
+
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .info-card {
+      background: linear-gradient(135deg, rgba(42, 51, 62, 0.7) 0%, rgba(26, 31, 46, 0.7) 100%);
+      padding: var(--spacing-lg);
+      border-radius: 12px;
+      border: 2px solid rgba(211, 47, 47, 0.3);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+
+    .info-card:hover {
+      border-color: var(--warning-red);
+      box-shadow: 0 12px 30px rgba(211, 47, 47, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transform: translateY(-6px);
+      background: linear-gradient(135deg, rgba(211, 47, 47, 0.1) 0%, rgba(211, 47, 47, 0.05) 100%), linear-gradient(135deg, rgba(42, 51, 62, 0.8) 0%, rgba(26, 31, 46, 0.8) 100%);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .card-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--warning-red);
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .card-header i {
+      font-size: 1.5rem;
+      color: var(--warning-red);
+    }
+
+    /* Hide card content paragraphs - only show titles on cards */
+    .info-card p {
+      display: none;
+
+      font-size: 1.05rem;
+      /* FIX: Remove text-shadow from paragraphs to reduce eye strain */
+    }
+
+    /* ===================================
+         RADAR TAB
+         =================================== */
+    .radar-tab-container {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: var(--spacing-xl);
+      height: 100%;
+    }
+
+    .radar-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg);
+      align-items: center;
+    }
+
+    .radar-container {
+      position: relative;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle at center, rgba(45, 74, 43, 0.3) 0%, rgba(26, 29, 35, 0.8) 100%);
+      border-radius: 50%;
+      border: 3px solid var(--military-green);
+      box-shadow:
+        0 0 40px rgba(16, 185, 129, 0.4),
+        inset 0 0 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .radar-backdrop {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 20%, rgba(0, 0, 0, 0.4) 100%);
+      border-radius: 50%;
+    }
+
+    .radar-sweep {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--accent-green));
+      transform-origin: left center;
+      animation: radarSweep 4s linear infinite;
+      box-shadow: 0 0 20px var(--accent-green);
+    }
+
+    @keyframes radarSweep {
+      0% {
+        transform: translate(0, -50%) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(0, -50%) rotate(360deg);
+      }
+    }
+
+    .radar-grid {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+    }
+
+    .grid-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 50%;
+    }
+
+    .grid-circle-1 {
+      width: 33.33%;
+      height: 33.33%;
+    }
+
+    .grid-circle-2 {
+      width: 66.66%;
+      height: 66.66%;
+    }
+
+    .grid-circle-3 {
+      width: 100%;
+      height: 100%;
+    }
+
+    .grid-line {
+      position: absolute;
+      background-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .grid-line-h {
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+
+    .grid-line-v {
+      top: 0;
+      left: 50%;
+      width: 1px;
+      height: 100%;
+      transform: translateX(-50%);
+    }
+
+    .map-hotspot {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.3s ease;
+    }
+
+    .map-hotspot:hover {
+      transform: scale(1.3);
+    }
+
+    .hotspot-1 {
+      top: 25%;
+      left: 60%;
+    }
+
+    .hotspot-2 {
+      top: 65%;
+      left: 30%;
+    }
+
+    .hotspot-3 {
+      top: 45%;
+      left: 75%;
+    }
+
+    .hotspot-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      background-color: var(--warning-red);
+      border-radius: 50%;
+      box-shadow: 0 0 15px var(--warning-red);
+    }
+
+    .map-hotspot[data-status="standby"] .hotspot-dot {
+      background-color: var(--alert-orange);
+      box-shadow: 0 0 15px var(--alert-orange);
+    }
+
+    .hotspot-pulse {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      background-color: var(--warning-red);
+      border-radius: 50%;
+      animation: pulse 2s ease-out infinite;
+      opacity: 0.7;
+    }
+
+    .map-hotspot[data-status="standby"] .hotspot-pulse {
+      background-color: var(--alert-orange);
+    }
+
+    .radar-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--accent-green);
+      z-index: 5;
+    }
+
+    .radar-center i {
+      font-size: 1.2rem;
+      color: var(--dark-gray);
+    }
+
+    .radar-legend {
+      display: flex;
+      gap: var(--spacing-lg);
+      background-color: rgba(26, 29, 35, 0.9);
+      padding: var(--spacing-md) var(--spacing-lg);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .legend-active {
+      background-color: var(--warning-red);
+      box-shadow: 0 0 8px var(--warning-red);
+    }
+
+    .legend-standby {
+      background-color: var(--alert-orange);
+      box-shadow: 0 0 8px var(--alert-orange);
+    }
+
+    .radar-quiz-container {
+      display: flex;
+      gap: 2rem;
+      height: 100%;
+      align-items: center;
+    }
+
+    .radar-quiz-left {
+      flex: 0 0 40%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .radar-quiz-right {
+      flex: 0 0 60%;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 500px;
+    }
+
+    .quiz-timer-display {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      text-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+      z-index: 10;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.2rem 1.5rem;
+      border-radius: 30px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Radar Quiz Targets */
+    .radar-target {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 25;
+      transform: translate(-50%, -50%);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .radar-target:hover {
+      transform: translate(-50%, -50%) scale(1.6);
+      z-index: 30;
+      border-color: white;
+    }
+
+    .radar-target.lv-1 {
+      background-color: #10b981;
+      box-shadow: 0 0 15px #10b981;
+    }
+
+    .radar-target.lv-2 {
+      background-color: #f59e0b;
+      box-shadow: 0 0 15px #f59e0b;
+    }
+
+    .radar-target.lv-3 {
+      background-color: #ef4444;
+      box-shadow: 0 0 25px #ef4444;
+    }
+
+    .radar-target.active {
+      animation: targetPulse 0.8s infinite alternate;
+      border-color: white;
+      z-index: 35;
+    }
+
+    .radar-target.completed {
+      opacity: 0.2;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.8);
+      box-shadow: none;
+      background-color: #10b981 !important;
+    }
+
+    .radar-target.failed {
+      opacity: 0.5;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.8);
+      box-shadow: 0 0 10px #ef4444;
+      background-color: #ef4444 !important;
+      border-color: #ef4444;
+    }
+
+    @keyframes targetPulse {
+      from {
+        transform: translate(-50%, -50%) scale(1.2);
+        box-shadow: 0 0 10px currentColor;
+      }
+
+      to {
+        transform: translate(-50%, -50%) scale(1.8);
+        box-shadow: 0 0 30px currentColor;
+      }
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .quiz-stats {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .quiz-stat-item {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    .quiz-stat-item span {
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .quiz-lives {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 1.5rem;
+      color: #ef4444;
+    }
+
+    .quiz-question-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .quiz-question-text {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 2.5rem;
+      line-height: 1.4;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .quiz-option {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-option:hover {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: var(--accent-green);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    }
+
+    .quiz-option:active {
+      transform: translateY(0);
+    }
+
+    .quiz-option-prefix {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: rgba(16, 185, 129, 0.2);
+      border-radius: 6px;
+      color: var(--accent-green);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .quiz-option.correct {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #10b981;
+      color: white;
+    }
+
+    .quiz-option.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: white;
+    }
+
+    .quiz-status-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      z-index: 100;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .quiz-status-overlay.active {
+      display: flex;
+    }
+
+    .status-msg {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .status-msg.success {
+      color: #10b981;
+      text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    }
+
+    .status-msg.danger {
+      color: #ef4444;
+      text-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+    }
+
+    .status-msg.warning {
+      color: #f59e0b;
+      text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+    }
+
+    .status-sub {
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .status-btn {
+      padding: 0.8rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      background: var(--accent-green);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: var(--font-heading);
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
+
+    .status-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+      background: #10b981;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ===================================
+         OBJECTIVES TAB
+         =================================== */
+    .objectives-container {
+      width: 100%;
+    }
+
+    .objectives-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg);
+    }
+
+    .objective-card {
+      display: flex;
+      gap: var(--spacing-lg);
+      background: linear-gradient(135deg, rgba(42, 51, 62, 0.8) 0%, rgba(26, 31, 46, 0.8) 100%);
+      padding: var(--spacing-lg);
+      border-radius: 12px;
+      border: 2px solid rgba(38, 198, 218, 0.2);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .objective-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(38, 198, 218, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .objective-card:hover {
+      border-color: var(--accent-green);
+      box-shadow: 0 12px 30px rgba(38, 198, 218, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      background: linear-gradient(135deg, rgba(38, 198, 218, 0.1) 0%, rgba(38, 198, 218, 0.05) 100%), linear-gradient(135deg, rgba(42, 51, 62, 0.9) 0%, rgba(26, 31, 46, 0.9) 100%);
+      transform: translateY(-4px);
+    }
+
+    .objective-card:hover::before {
+      left: 100%;
+    }
+
+    .objective-number {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-green) 0%, #80deea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      min-width: 60px;
+    }
+
+    .objective-details h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      margin: 0 0 var(--spacing-sm) 0;
+      text-shadow: 0 0 4px rgba(16, 185, 129, 0.4);
+    }
+
+    .objective-details p {
+      color: #e8f0ff;
+      line-height: 1.6;
+      margin: 0;
+      font-size: 1.05rem;
+      /* FIX: Remove text-shadow from paragraphs to reduce eye strain */
+    }
+
+    /* ===================================
+         RESOURCES TAB
+         =================================== */
+    .resources-container {
+      width: 100%;
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .resource-card {
+      background: linear-gradient(135deg, rgba(42, 51, 62, 0.7) 0%, rgba(26, 31, 46, 0.7) 100%);
+      padding: var(--spacing-lg);
+      border-radius: 12px;
+      border: 2px solid rgba(38, 198, 218, 0.2);
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+
+    .resource-card:hover {
+      border-color: var(--accent-green);
+      box-shadow: 0 12px 30px rgba(38, 198, 218, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transform: translateY(-6px);
+      background: linear-gradient(135deg, rgba(38, 198, 218, 0.1) 0%, rgba(38, 198, 218, 0.05) 100%), linear-gradient(135deg, rgba(42, 51, 62, 0.8) 0%, rgba(26, 31, 46, 0.8) 100%);
+    }
+
+    .resource-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #1e3a2f 0%, var(--accent-green) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-md) auto;
+      box-shadow: 0 8px 16px rgba(38, 198, 218, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .resource-card:hover .resource-icon {
+      transform: scale(1.1) rotateY(10deg);
+      box-shadow: 0 12px 24px rgba(38, 198, 218, 0.5);
+    }
+
+    .resource-icon i {
+      font-size: 2rem;
+      color: var(--text-primary);
+    }
+
+    .resource-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 var(--spacing-sm) 0;
+    }
+
+    .resource-card p {
+      color: #e0e8f0;
+      margin: 0 0 var(--spacing-md) 0;
+      line-height: 1.6;
+      font-size: 1.05rem;
+      /* FIX: Remove text-shadow from paragraphs to reduce eye strain */
+    }
+
+    .resource-meta {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-gray);
+      margin-bottom: var(--spacing-md);
+    }
+
+    /* ===================================
+         BUTTONS
+         =================================== */
+    .btn {
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: var(--font-primary);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-green) 0%, #80deea 100%);
+      color: #000;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn-primary:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 24px rgba(38, 198, 218, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-resource {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-green) 0%, #80deea 100%);
+      color: #000;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-resource:hover {
+      box-shadow: 0 8px 20px rgba(38, 198, 218, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* ===================================
+         MODAL POPUP
+         =================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, rgba(42, 51, 62, 0.95) 0%, rgba(26, 31, 46, 0.95) 100%);
+      border-radius: 16px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(38, 198, 218, 0.2);
+      border: 2px solid rgba(38, 198, 218, 0.3);
+      position: relative;
+      transform: scale(0.8);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: var(--spacing-md);
+      right: var(--spacing-md);
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      background-color: var(--warning-red);
+    }
+
+    .modal-close i {
+      color: var(--text-primary);
+      font-size: 1.2rem;
+    }
+
+    .modal-header {
+      padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .modal-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--military-green) 0%, var(--accent-green) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-md) auto;
+    }
+
+    .modal-icon i {
+      font-size: 2.5rem;
+      color: var(--text-primary);
+    }
+
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: var(--spacing-sm);
+      color: var(--text-primary);
+      text-shadow: var(--text-glow);
+    }
+
+    .modal-status {
+      display: inline-block;
+      background-color: var(--warning-red);
+      color: var(--text-primary);
+      padding: 0.4rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .modal-body {
+      padding: var(--spacing-lg);
+    }
+
+    .modal-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .info-item {
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: var(--spacing-md);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .info-label {
+      font-size: 0.85rem;
+      color: var(--text-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .info-value {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .modal-description,
+    .modal-facilities {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .modal-description h4,
+    .modal-facilities h4 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      margin-bottom: var(--spacing-sm);
+      color: var(--accent-green);
+      text-shadow: 0 0 4px rgba(16, 185, 129, 0.4);
+    }
+
+    .modal-description p {
+      color: #e8f0ff;
+      line-height: 1.7;
+      /* FIX: Remove text-shadow from paragraphs to reduce eye strain */
+    }
+
+    .modal-facilities ul {
+      list-style: none;
+    }
+
+    .modal-facilities li {
+      color: #e8f0ff;
+      padding: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      /* FIX: Remove text-shadow from list items to reduce eye strain */
+    }
+
+    .modal-facilities li i {
+      color: var(--accent-green);
+      font-size: 1rem;
+    }
+
+    .modal-footer {
+      padding: var(--spacing-lg);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--spacing-sm);
+    }
+
+    /* ===================================
+         SCROLLBAR STYLING
+         =================================== */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-green);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0d9668;
+    }
+
+    /* ===================================
+         WAR MODE STYLES
+         =================================== */
+    .war-mode-switch {
+      position: relative;
+      width: 70px;
+      height: 40px;
+      background: linear-gradient(135deg, #ff4444, #dd0000);
+      border: 3px solid #ff0000;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #ffffff;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      letter-spacing: 1px;
+    }
+
+    .war-mode-switch:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    }
+
+    .war-mode-switch::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      right: -8px;
+      bottom: -8px;
+      border: 2px solid #ff0000;
+      border-radius: 6px;
+      animation: warPulse 2s infinite;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    @keyframes warPulse {
+
+      0%,
+      100% {
+        opacity: 0;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.1);
+      }
+    }
+
+    /* War Mode Alarm Overlay */
+    .war-alarm-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle, rgba(211, 47, 47, 0.6) 0%, rgba(211, 47, 47, 0.3) 100%);
+      display: none;
+      z-index: 9999;
+      pointer-events: none;
+      animation: alarmFlash 0.4s ease-in-out infinite;
+      backdrop-filter: blur(2px);
+    }
+
+    .war-alarm-overlay.active {
+      display: block;
+    }
+
+    @keyframes alarmFlash {
+
+      0%,
+      100% {
+        opacity: 0.2;
+      }
+
+      50% {
+        opacity: 0.7;
+      }
+    }
+
+    /* War Mode Alert Text */
+    .war-alert-text {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-heading);
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: #ff3333;
+      text-shadow: 0 0 15px rgba(255, 51, 51, 0.9), 0 0 30px rgba(255, 51, 51, 0.7), 0 0 45px rgba(255, 51, 51, 0.5);
+      letter-spacing: 3px;
+      z-index: 10000;
+      display: none;
+      pointer-events: none;
+      animation: warAlertPulse 0.4s ease-in-out infinite;
+      text-align: center;
+      width: 90%;
+      max-width: 800px;
+    }
+
+    .war-alert-text.active {
+      display: block;
+      animation: warAlertShow 0.3s ease-out forwards;
+    }
+
+    @keyframes warAlertShow {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @keyframes warAlertPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      50% {
+        opacity: 0.75;
+        transform: translate(-50%, -50%) scale(1.08);
+      }
+    }
+
+    /* Countdown Timer Styling - REPOSITIONED TO TOP-RIGHT */
+    .countdown-timer {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ff4444;
+      text-shadow: 0 0 12px rgba(255, 68, 68, 0.8), 0 0 24px rgba(255, 68, 68, 0.5);
+      letter-spacing: 2px;
+      animation: countdownPulse 1.2s ease-in-out infinite;
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 9998;
+      background: linear-gradient(135deg, rgba(211, 47, 47, 0.2) 0%, rgba(244, 67, 54, 0.1) 100%);
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 68, 68, 0.6);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(255, 68, 68, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    @keyframes countdownPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.12);
+        opacity: 0.85;
+      }
+    }
+
+    /* Hotspot Attack Animation - FIX: Added infinite for continuous loop */
+    .map-hotspot.attacking {
+      animation: hotspotAttack 3s ease-in infinite;
+    }
+
+    @keyframes hotspotAttack {
+      0% {
+        top: 15%;
+        left: 40%;
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      100% {
+        top: 50%;
+        left: 50%;
+        opacity: 0.8;
+        transform: scale(1.5);
+      }
+    }
+
+    /* War Mode UI Changes */
+    body.war-mode .radar-sweep {
+      animation: radarSweepWar 2s linear infinite;
+    }
+
+    @keyframes radarSweepWar {
+      0% {
+        transform: translate(0, -50%) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(0, -50%) rotate(360deg);
+      }
+    }
+
+    body.war-mode .sidebar-logo i {
+      color: #dc2626;
+      animation: warPulse 1s infinite;
+    }
+
+    body.war-mode .dashboard-sidebar {
+      background: linear-gradient(180deg, #450a0a 0%, #7f1d1d 100%);
+      border-right-color: #991b1b;
+    }
+
+    body.war-mode .dashboard-topbar {
+      background: linear-gradient(90deg, #450a0a 0%, #7f1d1d 100%);
+      border-bottom-color: #dc2626;
+    }
+
+    body.war-mode .topbar-title {
+      color: #ffffff;
+    }
+
+    body.war-mode .status-dot {
+      background-color: #dc2626;
+      box-shadow: 0 0 15px #dc2626;
+    }
+
+    body.war-mode .status-value {
+      color: #dc2626;
+    }
+
+    body.war-mode .nav-item:hover,
+    body.war-mode .nav-item.active {
+      border-color: #dc2626;
+      color: #dc2626;
+    }
+
+    /* Optimize Objective Card Styling */
+    .objective-details h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--warning-red);
+      margin: 0 0 var(--spacing-sm) 0;
+      letter-spacing: 0.5px;
+    }
+
+    .objective-details p {
+      display: none;
+    }
+
+
+    /* ===================================
+         RESPONSIVE DESIGN
+         =================================== */
+    @media (max-width: 1400px) {
+      .radar-tab-container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+      }
+
+      .sector-panel {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .dashboard-sidebar {
+        width: 240px;
+      }
+
+      .radar-container {
+        width: 350px;
+        height: 350px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .info-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-wrapper {
+        flex-direction: column;
+      }
+
+      .dashboard-sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        padding: var(--spacing-md);
+        gap: var(--spacing-md);
+      }
+
+      .sidebar-logo {
+        flex-shrink: 0;
+      }
+
+      .sidebar-nav {
+        flex-direction: row;
+        gap: var(--spacing-sm);
+        flex-wrap: wrap;
+      }
+
+      .sidebar-footer {
+        margin-left: auto;
+        margin-top: 0;
+        border-top: none;
+        border-left: 2px solid rgba(255, 255, 255, 0.1);
+        padding-left: var(--spacing-md);
+      }
+
+      .dashboard-main {
+        height: auto;
+        flex: 1;
+      }
+
+      .dashboard-content {
+        max-height: calc(100vh - 100px);
+      }
+
+      .radar-container {
+        width: 280px;
+        height: 280px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .objective-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .objective-number {
+        font-size: 2rem;
+        min-width: auto;
+      }
+    }
+
+    /* ===================================
+         HOMEPAGE STYLES
+         =================================== */
+    .homepage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(135deg, var(--military-green-dark) 0%, var(--dark-gray) 50%, var(--military-green) 100%);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .homepage-close {
+      position: absolute;
+      top: var(--spacing-lg);
+      right: var(--spacing-lg);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 100;
+    }
+
+    .homepage-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: rotate(90deg);
+    }
+
+    .homepage-content {
+      text-align: center;
+      max-width: 900px;
+      padding: var(--spacing-xl);
+      animation: slideUp 0.6s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .homepage-header {
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .homepage-header i {
+      font-size: 4rem;
+      color: var(--accent-green);
+      margin-bottom: var(--spacing-md);
+      display: block;
+    }
+
+    .homepage-header h1 {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: var(--spacing-sm);
+      color: var(--text-primary);
+    }
+
+    .homepage-header p {
+      font-size: 1.5rem;
+      color: var(--accent-green);
+      font-style: italic;
+    }
+
+    .homepage-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xl);
+      letter-spacing: 1px;
+    }
+
+    .homepage-team {
+      font-size: 1.2rem;
+      color: var(--accent-green);
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-top: -10px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .vibe-watermark {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      opacity: 0.4;
+      z-index: 10000;
+      pointer-events: none;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      user-select: none;
+      text-shadow: 0 0 5px rgba(16, 185, 129, 0.2);
+    }
+
+    .homepage-sections {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-xl);
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .homepage-section-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: var(--spacing-lg);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 5;
+      user-select: none;
+    }
+
+    .homepage-section-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent-green);
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
+    }
+
+    .homepage-section-card:active {
+      transform: scale(0.98);
+    }
+
+    .homepage-section-card i {
+      font-size: 2.5rem;
+      color: var(--accent-green);
+      margin-bottom: var(--spacing-md);
+      display: block;
+    }
+
+    .homepage-section-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      margin-bottom: var(--spacing-sm);
+      color: var(--text-primary);
+    }
+
+    .homepage-section-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .homepage-start {
+      font-size: 1.1rem;
+      padding: var(--spacing-md) var(--spacing-xl);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    /* ===================================
+         CONTENT MODAL - Large Detail View
+         =================================== */
+    .content-modal-large {
+      width: 95vw;
+      max-width: 1400px;
+      height: 90vh;
+      max-height: 90vh;
+      overflow: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-primary);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .content-modal-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 2px solid var(--military-green);
+      background: linear-gradient(135deg, var(--military-green-dark), var(--dark-gray));
+      border-radius: 16px 16px 0 0;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      flex-shrink: 0;
+    }
+
+    .content-modal-header h2 {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      color: var(--text-primary);
+      letter-spacing: 1px;
+    }
+
+    /* =================================== 
+       DYNAMIC LAYOUTS FOR MODAL BODY
+       =================================== */
+    /* Bố cục Modal Body - Flexbox Tuyệt đối an toàn */
+    .content-modal-body {
+      display: flex;
+      flex-direction: row;
+      height: calc(100% - 85px);
+      /* Trừ đi header */
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg-secondary);
+    }
+
+    /* Cột Chữ - Cuộn độc lập */
+    .content-modal-text {
+      flex: 1.2;
+      padding: 2.5rem;
+      overflow-y: auto;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      line-height: 1.9;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .content-modal-text p {
+      margin-bottom: var(--spacing-md);
+      text-align: justify;
+      word-wrap: break-word;
+    }
+
+    /* Cột Ảnh - Đứng yên */
+    .content-modal-media {
+      flex: 1;
+      position: relative;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    /* Khóa cứng kích thước khung ảnh bằng Inset */
+    .main-media-group,
+    .override-media {
+      position: absolute;
+      top: 2.5rem;
+      bottom: 2.5rem;
+      left: 2.5rem;
+      right: 2.5rem;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.6);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Ép ảnh vừa khít khung */
+    .main-media-group img,
+    .override-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Hiệu ứng trượt ngang cho ảnh chi tiết */
+    .override-media {
+      z-index: 10;
+      transform: translateX(120%);
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .override-media.show {
+      transform: translateX(0);
+    }
+
+    /* === CÁC BIẾN THỂ LAYOUT MỚI === */
+
+    /* 1. Layout Split (Mặc định) */
+    .content-modal-body.layout-split {
+      flex-direction: row;
+    }
+
+    /* 2. Layout Reverse (Đảo ngược) */
+    .content-modal-body.layout-reverse {
+      flex-direction: row-reverse;
+    }
+
+    .content-modal-body.layout-reverse .content-modal-text {
+      border-right: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .content-modal-body.layout-reverse .override-media {
+      transform: translateX(-120%);
+      /* Trượt từ trái sang */
+    }
+
+    .content-modal-body.layout-reverse .override-media.show {
+      transform: translateX(0);
+    }
+
+    /* 3. Layout Stack (Trên Dưới) */
+    .content-modal-body.layout-stack {
+      flex-direction: column;
+    }
+
+    .content-modal-body.layout-stack .content-modal-media {
+      flex: 0 0 45%;
+      /* Ảnh chiếm 45% chiều cao trên cùng */
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .content-modal-body.layout-stack .main-media-group,
+    .content-modal-body.layout-stack .override-media {
+      top: 1.5rem;
+      bottom: 1.5rem;
+      left: 2.5rem;
+      right: 2.5rem;
+    }
+
+    .content-modal-body.layout-stack .override-media {
+      transform: translateY(120%);
+      /* Trượt từ dưới lên */
+    }
+
+    .content-modal-body.layout-stack .override-media.show {
+      transform: translateY(0);
+    }
+
+    .content-modal-footer {
+      padding: var(--spacing-md) var(--spacing-xl);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--bg-secondary);
+      border-radius: 0 0 16px 16px;
+      position: sticky;
+      bottom: 0;
+      display: flex;
+      gap: var(--spacing-md);
+      justify-content: flex-end;
+      flex-shrink: 0;
+      z-index: 5;
+    }
+
+    /* =================================== 
+       ACCORDION & IMAGE OVERRIDE
+       =================================== */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .accordion-item {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .accordion-item.active {
+      border-color: var(--accent-green);
+      background: rgba(38, 198, 218, 0.05);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .accordion-header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+
+    .accordion-header i {
+      font-size: 0.9rem;
+      transition: transform 0.3s ease;
+      color: var(--accent-green);
+    }
+
+    .accordion-item.active .accordion-header i {
+      transform: rotate(90deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 0 22px;
+    }
+
+    .accordion-item.active .accordion-content {
+      max-height: 500px;
+      padding-bottom: 22px;
+    }
+
+    .accordion-content p {
+      margin: 0;
+      color: #f1f5f9;
+      line-height: 1.8;
+      font-size: 1.1rem;
+      text-align: justify;
+    }
+
+    body.war-mode .accordion-item.active {
+      border-color: var(--warning-red);
+      background: rgba(220, 38, 38, 0.05);
+    }
+
+    body.war-mode .accordion-header i {
+      color: var(--warning-red);
+    }
+
+    /* Hover effect for content cards */
+    .content-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    /* =================================== 
+       BENTO GRID MODE (EXCUSIVELY FOR ACCORDION)
+       =================================== */
+    .content-modal-text.bento-mode .accordion-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .content-modal-text.bento-mode .accordion-item {
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 4px solid var(--accent-green);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .content-modal-text.bento-mode .accordion-header {
+      flex-direction: column;
+      text-align: center;
+      padding: 30px 20px;
+      gap: 12px;
+      height: 100%;
+      justify-content: center;
+    }
+
+    .content-modal-text.bento-mode .accordion-header i {
+      font-size: 2rem;
+      transform: none !important;
+      color: var(--accent-green);
+      margin-bottom: 5px;
+    }
+
+    .content-modal-text.bento-mode .accordion-item.active {
+      grid-column: 1 / -1;
+      border-color: var(--accent-green);
+      background: rgba(38, 198, 218, 0.08);
+    }
+
+    .content-modal-text.bento-mode .accordion-item.active .accordion-header {
+      flex-direction: row;
+      text-align: left;
+      padding: 15px 24px;
+      height: auto;
+      justify-content: flex-start;
+    }
+
+    .content-modal-text.bento-mode .accordion-item.active .accordion-header i {
+      font-size: 1rem;
+      transform: rotate(90deg) !important;
+    }
+
+    /* =================================== 
+       IMAGE LIGHTBOX (ZOOM)
+       =================================== */
+    .image-zoom-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      cursor: zoom-out;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .image-zoom-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .image-zoom-overlay img {
+      max-width: 90%;
+      max-height: 90%;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+      border-radius: 8px;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .image-zoom-overlay.active img {
+      transform: scale(1);
+    }
+
+    .image-zoom-close {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      color: white;
+      font-size: 2.5rem;
+      cursor: pointer;
+      z-index: 10001;
+      transition: transform 0.3s ease;
+    }
+
+    .image-zoom-close:hover {
+      transform: scale(1.2) rotate(90deg);
+      color: var(--accent-green);
+    }
+
+    /* Text Highlights */
+    .hl-yellow {
+      background: rgba(255, 235, 59, 0.2);
+      padding: 1px 4px;
+      border-radius: 4px;
+      border-bottom: 1px solid rgba(255, 235, 59, 0.5);
+      color: #facc15;
+      font-weight: 700;
+    }
+
+    .hl-red {
+      background: rgba(244, 67, 54, 0.2);
+      padding: 1px 4px;
+      border-radius: 4px;
+      border-bottom: 1px solid rgba(244, 67, 54, 0.5);
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .hl-green {
+      background: rgba(76, 175, 80, 0.2);
+      padding: 1px 4px;
+      border-radius: 4px;
+      border-bottom: 1px solid rgba(76, 175, 80, 0.5);
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+
+    /* Mobile responsive for content modal */
+    @media (max-width: 768px) {
+      .content-modal-large {
+        width: 95vw;
+        height: 90vh;
+        max-height: 90vh;
+      }
+
+      .content-modal-body.layout-split,
+      .content-modal-body.layout-gallery,
+      .content-modal-body.layout-hero,
+      .content-modal-body.layout-float {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .content-modal-body.layout-float .content-modal-media {
+        width: 100%;
+        margin: 0 0 1rem 0;
+      }
+
+      .homepage-header h1 {
+        font-size: 2rem;
+      }
+
+      .homepage-sections {
+        grid-template-columns: 1fr;
+      }
+
+      .content-modal-large {
+        max-height: 95vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="war-alarm-overlay" id="warAlarmOverlay"></div>
+  <div class="war-alert-text" id="warAlertText">
+    CẢNH BÁO<br>PHÁT HIỆN TẬP KÍCH ĐƯỜNG KHÔNG
+  </div>
+
+  <div id="homepage" class="homepage">
+    <button class="homepage-close" id="homepageClose">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="homepage-content">
+      <div class="homepage-header">
+        <i class="fas fa-shield-alt"></i>
+        <h1>Hoạt động phòng không nhân dân</h1>
+        <p>trong thời chiến</p>
+      </div>
+      <p class="homepage-team">Bài thuyết trình của tổ 1</p>
+      <p class="homepage-subtitle">Bài 5 - Giáo dục Quốc phòng và An ninh</p>
+      <div class="homepage-sections">
+        <div class="homepage-section-card" data-section="overview">
+          <i class="fas fa-chart-pie"></i>
+          <h3>Tổng quan</h3>
+          <p>Thông tin tổng quát về hoạt động phòng không nhân dân</p>
+        </div>
+        <div class="homepage-section-card" data-section="radar">
+          <i class="fas fa-map"></i>
+          <h3>Bản đồ Phòng vệ</h3>
+          <p>Các khu vực quân sự và hiện trạng phòng thủ</p>
+        </div>
+        <div class="homepage-section-card" data-section="objectives">
+          <i class="fas fa-list-check"></i>
+          <h3>Trách nhiệm</h3>
+          <p>Trách nhiệm của công dân, học sinh và bài học lịch sử</p>
+        </div>
+        <div class="homepage-section-card" data-section="resources">
+          <i class="fas fa-book"></i>
+          <h3>Tài nguyên</h3>
+          <p>Tài liệu, hướng dẫn và thông tin chi tiết</p>
+        </div>
+      </div>
+      <button class="btn btn-primary homepage-start" id="startButton">Bắt đầu</button>
+    </div>
+  </div>
+
+  <div class="dashboard-wrapper" style="display: none;" id="dashboardWrapper">
+
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-logo">
+        <i class="fas fa-shield-alt"></i>
+        <h1>QUỐc PHÒNG</h1>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="overview">
+          <i class="fas fa-chart-pie"></i>
+          <span>Tổng quan</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="objectives">
+          <i class="fas fa-list-check"></i>
+          <span>Trách nhiệm</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="resources">
+          <i class="fas fa-book"></i>
+          <span>Tài nguyên</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="radar">
+          <i class="fas fa-gamepad"></i>
+          <span>Thực hành</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="alert-status">
+          <span class="status-dot"></span>
+          <div class="status-info">
+            <p class="status-label">System Status</p>
+            <p class="status-value">ACTIVE</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+      <div class="dashboard-topbar">
+        <div class="topbar-left">
+          <h2 class="topbar-title">Bài 5: Hoạt động phòng không nhân dân</h2>
+          <p class="topbar-subtitle">Chương trình Giáo dục Quốc phòng và An ninh</p>
+        </div>
+        <div class="topbar-right">
+          <div class="time-display">
+            <i class="fas fa-clock"></i>
+            <span id="currentTime">00:00:00</span>
+          </div>
+          <button class="war-mode-switch" id="warModeSwitch" title="Chuyển đổi chế độ thời chiến">
+            <i class="fas fa-siren"></i>
+          </button>
+          <button class="topbar-btn" id="fullScreenBtn" title="Toàn màn hình">
+            <i class="fas fa-expand"></i>
+          </button>
+          <button class="topbar-btn">
+            <i class="fas fa-user-circle"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+
+        <div class="tab-content active" id="overview">
+          <div class="overview-container">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #2d4a2b, #10b981);">
+                  <i class="fas fa-shield-halved"></i>
+                </div>
+                <div class="stat-details">
+                  <p class="stat-label">Hoạt động Thời chiến</p>
+                  <p class="stat-value">Hoạt động</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #1a2f19, #3b82f6);">
+                  <i class="fas fa-eye"></i>
+                </div>
+                <div class="stat-details">
+                  <p class="stat-label">Vọng Quan sát</p>
+                  <p class="stat-value">847</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #2d4a2b, #f97316);">
+                  <i class="fas fa-people-arrows"></i>
+                </div>
+                <div class="stat-details">
+                  <p class="stat-label">Tuyến sơ tán</p>
+                  <p class="stat-value">156</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #1a2f19, #dc2626);">
+                  <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="stat-details">
+                  <p class="stat-label">Lực lượng Dân quân</p>
+                  <p class="stat-value">24,500</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-cards-grid">
+              <div class="info-card content-card" data-content-id="peace-activities">
+                <div class="card-header">
+                  <h3>Hoạt động Thời bình</h3>
+                  <i class="fas fa-seedling"></i>
+                </div>
+                <p data-peace="Giai đoạn <span class='hl-yellow'>xây dựng nền tảng</span>:<br><br>• Thành lập <span class='hl-green'>Ban Chỉ đạo</span>.<br>• Xây dựng hệ thống hầm hào, còi báo động.<br>• Tổ chức <span class='hl-red'>huấn luyện</span>, tuyên truyền sâu rộng."
+                  data-war="⚠️ <span class='hl-red'>CƠ SỞ DỰ PHÒNG</span>:<br><br>Các công trình xây dựng thời bình trở thành <span class='hl-yellow'>điểm trú ẩn chiến lược</span>. Kế hoạch huấn luyện giúp lực lượng phản ứng nhanh chóng.">
+                  Giai đoạn xây dựng nền tảng: Thành lập Ban Chỉ đạo, xây dựng hệ thống hầm hào, còi báo động và tổ chức
+                  huấn luyện, tuyên truyền sâu rộng trong quần chúng nhân dân.</p>
+              </div>
+
+              <div class="info-card content-card" data-content-id="reconnaissance">
+                <div class="card-header">
+                  <h3>Trinh sát & Hệ thống báo động</h3>
+                  <i class="fas fa-tower-observation"></i>
+                </div>
+                <p data-peace="Vọng quan sát <span class='hl-green'>phát hiện phương tiện bay</span>:<br><br>Quy trình: Phát hiện mục tiêu → <span class='hl-yellow'>Báo cáo sở chỉ huy</span> → Kích hoạt hệ thống âm thanh (còi, loa, kẻng)."
+                  data-war="⚠️ <span class='hl-red'>TRINH SÁT CẤP TIẾN</span>:<br><br>Phát hiện mục tiêu ngay lập tức báo cáo. Hệ thống <span class='hl-yellow'>báo động khẩn cấp</span> được kích hoạt trên toàn khu vực.">
+                  Nhân lực tại các vọng quan sát trên cao (đỉnh núi, nhà cao tầng) phát hiện phương tiện bay bằng mắt
+                  thường hoặc khí tài quang học. Quy trình báo động: Phát hiện mục tiêu → Báo cáo sở chỉ huy → Kích hoạt
+                  hệ thống âm thanh (còi, loa, kẻng).</p>
+              </div>
+
+              <div class="info-card content-card" data-content-id="evacuation">
+                <div class="card-header">
+                  <h3>Sơ tán & Phân tán</h3>
+                  <i class="fas fa-people-line"></i>
+                </div>
+                <p data-peace="Sơ tán dài hạn của đối tượng không trực tiếp chiến đấu (trẻ em, người già) ra khỏi khu vực trọng điểm. Sơ tán khẩn cấp khi có thông tin về tập kích đường không. Sơ tán tại chỗ với phân tán mật độ để giảm thiệt hại."
+                  data-war="🚨 HÀNh ĐỘNG KHẨN CẤP: Tất cả mục tiêu sơ tán Di chuyển ngay đến hầm trú ẩn gần nhất. Không chậm trễ. Người già, trẻ em ưu tiên. Các nhóm sơ tán phân tán => tránh tập trung khi bị trúng đạn. Thời gian sơ tán: 3-5 phút tối đa.">
+                  Sơ tán dài hạn của đối tượng không trực tiếp chiến đấu (trẻ em, người già) ra khỏi khu vực trọng điểm.
+                  Sơ tán khẩn cấp khi có thông tin về tập kích đường không. Sơ tán tại chỗ với phân tsan mật độ để giảm
+                  thiệt hại.</p>
+              </div>
+
+              <div class="info-card content-card" data-content-id="combat">
+                <div class="card-header">
+                  <h3>Hoạt động Đánh địch</h3>
+                  <i class="fas fa-crosshairs"></i>
+                </div>
+                <p data-peace="Phối hợp giữa Bộ đội địa phương, Dân quân tự vệ và Bộ đội Biên phòng. Sử dụng súng máy phòng không và súng bộ binh chống các mục tiêu bay thấp, trực thăng, UAV. Vây bắt phi công và bảo vệ an ninh địa bàn."
+                  data-war="⚔️ MỞ CUỘC PHÁO KÍCH: Bộ đội địa phương triển khai súng máy phòng không tại các vị trí chiến lược. Dân quân tự vệ sẵn sàng. Mục tiêu: Bắn hạ máy bay địch, chỉ huy vị trí UAV, vây bắt phi công. Yêu cầu: Bắn chứa chắn, không để mục tiêu bay lên cao.">
+                  Phối hợp giữa Bộ đội địa phương, Dân quân tự vệ và Bộ đội Biên phòng. Sử dụng súng máy phòng không và
+                  súng bộ binh chống các mục tiêu bay thấp, trực thăng, UAV. Vây bắt phi công và bảo vệ an ninh địa bàn.
+                </p>
+              </div>
+
+              <div class="info-card content-card" data-content-id="recovery">
+                <div class="card-header">
+                  <h3>Khắc phục & Ổn định</h3>
+                  <i class="fas fa-kit-medical"></i>
+                </div>
+                <p data-peace="Cứu sập - tháo dỡ công trình bị đổ nát để cứu người bị kẹt. Cứu thương với phân cấp điều trị từ sơ cứu đến bệnh viện tuyến trên. Phòng cháy chữa cháy và sửa chữa hạ tầng thiết yếu."
+                  data-war="🚑 KHẨN CẤP: Đội cứu sập triển khai ngay - tháo dỡ đổ nát, giải cứu người bị kẹt. Các y tá cấp cứu di chuyển người bị thương đến điểm y tế. Lực lượng PCCC dập tắt cháy tại kho tàng, khu dân cư. Hậu cần chuẩn bị lương thực, nước uống cho nhân dân.">
+                  Cứu sập - tháo dỡ công trình bị đổ nát để cứu người bị kẹt. Cứu thương với phân cấp điều trị từ sơ cứu
+                  đến bệnh viện tuyến trên. Phòng cháy chữa cháy và sửa chữa hạ tầng thiết yếu.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="radar">
+          <div class="radar-quiz-container">
+            <!-- Left Side: Radar Visual -->
+            <div class="radar-quiz-left">
+              <div class="quiz-timer-display" id="quizTimer">15</div>
+              <div class="radar-container" style="width: 450px; height: 450px;">
+                <div class="radar-backdrop"></div>
+                <div class="radar-sweep"></div>
+                <div class="radar-grid">
+                  <div class="grid-circle grid-circle-1"></div>
+                  <div class="grid-circle grid-circle-2"></div>
+                  <div class="grid-circle grid-circle-3"></div>
+                  <div class="grid-line grid-line-h"></div>
+                  <div class="grid-line grid-line-v"></div>
+                </div>
+                <!-- Animated icons for theme -->
+                <div class="radar-center">
+                  <i class="fas fa-satellite-dish"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Quiz Control -->
+            <div class="radar-quiz-right">
+              <div class="quiz-header">
+                <div class="quiz-stats">
+                  <div class="quiz-stat-item">Câu hỏi: <span id="currentQuestionNum">1</span>/15</div>
+                  <div class="quiz-stat-item">Điểm: <span id="quizScore">0</span></div>
+                </div>
+                <div class="quiz-lives" id="quizLives">
+                  <i class="fas fa-shield-halved"></i>
+                  <i class="fas fa-shield-halved"></i>
+                  <i class="fas fa-shield-halved"></i>
+                </div>
+              </div>
+
+              <div class="quiz-question-box">
+                <div class="quiz-question-text" id="quizQuestion">
+                  Hệ thống đang khởi tạo câu hỏi...
+                </div>
+
+                <div class="quiz-options" id="quizOptions">
+                  <button class="quiz-option" data-idx="0">
+                    <span class="quiz-option-prefix">A</span>
+                    <span class="option-text">Đang tải...</span>
+                  </button>
+                  <button class="quiz-option" data-idx="1">
+                    <span class="quiz-option-prefix">B</span>
+                    <span class="option-text">Đang tải...</span>
+                  </button>
+                  <button class="quiz-option" data-idx="2">
+                    <span class="quiz-option-prefix">C</span>
+                    <span class="option-text">Đang tải...</span>
+                  </button>
+                  <button class="quiz-option" data-idx="3">
+                    <span class="quiz-option-prefix">D</span>
+                    <span class="option-text">Đang tải...</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Status Overlays -->
+              <div class="quiz-status-overlay" id="quizStatusOverlay">
+                <div class="status-msg" id="statusMsg">MỤC TIÊU ĐÃ BỊ TIÊU DIỆT</div>
+                <div class="status-sub" id="statusSub">Nhấn [ENTER] để tiếp tục</div>
+                <button class="status-btn" id="quizSkipBtn" style="display: none;">TIẾP THEO</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="objectives">
+          <div class="objectives-container">
+            <div class="objectives-list">
+              <div class="objective-card content-card" data-content-id="citizen-responsibility">
+                <div class="objective-number">01</div>
+                <div class="objective-details">
+                  <h3>Trách nhiệm của Công dân</h3>
+                  <p>Chấp hành các văn bản pháp luật và chỉ đạo từ cơ quan chính quyền. Tham gia các tổ (đội) phòng
+                    không nhân dân theo phân công của Uỷ ban nhân dân cấp xã. Tham gia các hoạt động tuyên truyền, giáo
+                    dục, khóa huấn luyện về kiến thức phòng không. Hỗ trợ gia đình các chiến sĩ bảo vệ vùng trời Tổ
+                    quốc.</p>
+                </div>
+              </div>
+
+              <div class="objective-card content-card" data-content-id="student-responsibility">
+                <div class="objective-number">02</div>
+                <div class="objective-details">
+                  <h3>Trách nhiệm của Học sinh</h3>
+                  <p>Tham gia học tập đầy đủ chương trình Giáo dục Quốc phòng và An ninh. Tham gia xây dựng các công
+                    trình phòng không như hầm, hào trú ẩn. Chấp hành qui định tránh máy bay phát hiện: mặc trang phục
+                    sẫm màu, đội mũ rơm. Thực hiện sơ tán, phân tán đúng quy định. Tham gia khắc phục thiệt hại, cứu
+                    sập, cứu nạn, cứu hoả.</p>
+                </div>
+              </div>
+
+              <div class="objective-card content-card" data-content-id="historical-context">
+                <div class="objective-number">03</div>
+                <div class="objective-details">
+                  <h3>Bối cảnh Lịch sử: Chiến dịch Hà Nội 1972</h3>
+                  <p>Trong 12 ngày đêm liên tiếp bị B-52 ném bom dữ dội, không chỉ bộ đội phòng không mà toàn thể nhân
+                    dân cùng tham gia bảo vệ Thủ đô. Nhân dân đào hầm trú ẩn, chấp hành báo động, sơ tán đúng quy định.
+                    Sau mỗi trận bom: cứu sập, cứu thương, khắc phục hậu quả. Nỗ lực tập thể này góp phần làm nên chiến
+                    thắng Điện Biên Phủ trên không.</p>
+                </div>
+              </div>
+
+              <div class="objective-card content-card" data-content-id="lessons-learned">
+                <div class="objective-number">04</div>
+                <div class="objective-details">
+                  <h3>Bài học Rút ra</h3>
+                  <p>Phòng không nhân dân là nhiệm vụ của toàn dân, thể hiện tinh thần đoàn kết, kỷ luật và lòng yêu
+                    nước. Công dân cần chủ động học tập, chấp hành và tham gia tích cực. Học sinh cần rèn luyện ý thức,
+                    sẵn sàng góp sức khi cần thiết. Dù thời bình, việc chuẩn bị và trách nhiệm vẫn luôn cần thiết cho an
+                    ninh quốc gia.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="resources">
+          <div class="resources-container">
+            <div class="resources-grid">
+              <div class="resource-card content-card" data-content-id="legal-framework">
+                <div class="resource-icon">
+                  <i class="fas fa-file-contract"></i>
+                </div>
+                <h3>Khung pháp lý</h3>
+                <p>Luật lệ và chỉ đạo từ cơ quan chính quyền về nhiệm vụ phòng không nhân dân thời bình và thời chiến.
+                </p>
+                <span class="resource-meta">PDF • 3.8 MB</span>
+                <button class="btn btn-resource">Tải xuống</button>
+              </div>
+
+              <div class="resource-card content-card" data-content-id="training-courses">
+                <div class="resource-icon">
+                  <i class="fas fa-chalkboard-user"></i>
+                </div>
+                <h3>Khóa Huấn luyện</h3>
+                <p>Các khóa học chuyên môn về kiến thức phòng không, hoạt động đánh địch tiến công đường không, diễn tập
+                  phối hợp.</p>
+                <span class="resource-meta">Video • 120 phút</span>
+                <button class="btn btn-resource">Xem ngay</button>
+              </div>
+
+              <div class="resource-card content-card" data-content-id="historical-docs">
+                <div class="resource-icon">
+                  <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Tài liệu Lịch sử</h3>
+                <p>Các hồ sơ chi tiết về chiến dịch Hà Nội 1972 và thành tích phòng không nhân dân kháng chiến chống Mỹ.
+                </p>
+                <span class="resource-meta">PDF • 5.6 MB</span>
+                <button class="btn btn-resource">Tải xuống</button>
+              </div>
+
+              <div class="resource-card content-card" data-content-id="student-guide">
+                <div class="resource-icon">
+                  <i class="fas fa-helmet-safety"></i>
+                </div>
+                <h3>Hướng dẫn Học sinh</h3>
+                <p>Sách hướng dẫn toàn diện về tham gia phòng không: xây dựng công trình trú ẩn, thực hiện sơ tán, khắc
+                  phục hậu quả.</p>
+                <span class="resource-meta">PDF • 2.1 MB</span>
+                <button class="btn btn-resource">Tải xuống</button>
+              </div>
+
+              <div class="resource-card content-card" data-content-id="construction-manual">
+                <div class="resource-icon">
+                  <i class="fas fa-house-circle-exclamation"></i>
+                </div>
+                <h3>Hướng dẫn Xây công trình</h3>
+                <p>Thông số kỹ thuật và hướng dẫn xây dựng hào, hầm trú ẩn, công trình bảo vệ tại trường học và nhà
+                  riêng.</p>
+                <span class="resource-meta">PDF • 4.3 MB</span>
+                <button class="btn btn-resource">Tải xuống</button>
+              </div>
+
+              <div class="resource-card content-card" data-content-id="emergency-protocol">
+                <div class="resource-icon">
+                  <i class="fas fa-truck-medical"></i>
+                </div>
+                <h3>Quy trình Ứng phó Khẩn cấp</h3>
+                <p>Các bước chi tiết để thực hiện cứu sập, cứu thương, cứu hoả, sửa chữa hạ tầng sau tập kích đường
+                  không.</p>
+                <span class="resource-meta">PDF • 3.2 MB</span>
+                <button class="btn btn-resource">Tải xuống</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="sectorModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-icon">
+          <i class="fas fa-location-dot"></i>
+        </div>
+        <h3 class="modal-title" id="modalTitle">Khu vực Phòng vệ II</h3>
+        <span class="modal-status" id="modalStatus">HOẠT ĐỘNG</span>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-info-grid">
+          <div class="info-item">
+            <span class="info-label">Mã khu vực</span>
+            <span class="info-value" id="modalSector">SEC-002</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Hiện trạng</span>
+            <span class="info-value" id="modalStatusText">Cảnh báo hoạt động</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Công trình trú ẩn</span>
+            <span class="info-value">8 Công trình</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Sức chứa</span>
+            <span class="info-value">12,500 Người</span>
+          </div>
+        </div>
+
+        <div class="modal-description">
+          <h4>Thông tin Khu vực</h4>
+          <p id="modalDescription">
+            Khu vực phòng vệ này bao quát hạ tầng dân sự quan trọng bao gồm khu dân cư, bệnh viện và trường học. Khu vực
+            duy trì 8 công trình trú ẩn được gia cố chiến lược vị trí. Hệ thống cảnh báo sớm cung cấp thời gian 3-5 phút
+            cho sơ tán nhân dân.
+          </p>
+        </div>
+
+        <div class="modal-facilities">
+          <h4>Công trình Trú ẩn</h4>
+          <ul id="modalFacilities">
+            <li><i class="fas fa-check-circle"></i> Phức hợp Ngầm Trung tâm - Sức chứa: 3,500</li>
+            <li><i class="fas fa-check-circle"></i> Mạng lưới Ga Metro - Sức chứa: 4,200</li>
+            <li><i class="fas fa-check-circle"></i> Công trình Bãi đỗ gia cố - Sức chứa: 2,800</li>
+            <li><i class="fas fa-check-circle"></i> Hầm trú ẩn Trường học - Sức chứa: 2,000</li>
+          </ul>
+        </div>
+
+        <div class="modal-media">
+          <h4>Hình ảnh và Video</h4>
+          <div class="media-placeholder">
+            <i class="fas fa-image"></i>
+            <p>Hình ảnh và video sẽ được thêm vào đây</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modalCloseBtn">Đóng</button>
+        <button class="btn btn-primary">Xem Báo cáo Đầy đủ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="contentModal">
+    <div class="modal-content content-modal-large">
+      <button class="modal-close" id="contentModalClose">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="content-modal-header">
+        <h2 id="contentModalTitle">Tiêu đề nội dung</h2>
+      </div>
+
+      <div class="content-modal-body" id="contentModalBody">
+        <div class="content-modal-text">
+          <div id="contentModalDescription">Nội dung chi tiết sẽ được hiển thị ở đây</div>
+        </div>
+        <div class="content-modal-media" id="contentModalMedia">
+          <!-- Media SVG/Images will be injected here -->
+        </div>
+      </div>
+
+      <div class="content-modal-footer">
+        <button class="btn btn-secondary" id="contentModalCloseBtn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * MAIN JAVASCRIPT FILE - ENHANCED VERSION
+     * Handles interactive features for National Defense Education Website (Dashboard)
+     * Includes: War Mode, Keyboard Navigation, Presenter Mode, Audio Effects
+     */
+
+    // ===================================
+    // AUDIO CONTEXT - Siren Sound Generation
+    // ===================================
+    let audioContext = null;
+    let sirenOscillator = null;
+    let sirenGain = null;
+
+    function initAudioContext() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioContext;
+    }
+
+    function playSiren(duration = 3) {
+      try {
+        const ctx = initAudioContext();
+
+        // Stop any existing siren
+        stopSiren();
+
+        sirenGain = ctx.createGain();
+        sirenOscillator = ctx.createOscillator();
+
+        sirenOscillator.connect(sirenGain);
+        sirenGain.connect(ctx.destination);
+
+        // Create siren pitch variation
+        let startTime = ctx.currentTime;
+        let endTime = startTime + duration;
+
+        sirenOscillator.frequency.setValueAtTime(800, startTime);
+        sirenOscillator.frequency.exponentialRampToValueAtTime(1200, startTime + 0.1);
+        sirenOscillator.frequency.exponentialRampToValueAtTime(800, startTime + 0.2);
+
+        // Repeat the pattern
+        for (let i = 0; i < duration / 0.2; i++) {
+          const time = startTime + i * 0.2;
+          sirenOscillator.frequency.exponentialRampToValueAtTime(1200, time + 0.1);
+          sirenOscillator.frequency.exponentialRampToValueAtTime(800, time + 0.2);
+        }
+
+        // Volume envelope - REDUCED FROM 0.3 TO 0.15 FOR SAFETY
+        sirenGain.gain.setValueAtTime(0.15, startTime);
+        sirenGain.gain.linearRampToValueAtTime(0, endTime);
+
+        sirenOscillator.start(startTime);
+        sirenOscillator.stop(endTime);
+
+        // Visual feedback
+        setTimeout(() => {
+          stopSiren();
+        }, duration * 1000);
+      } catch (e) {
+        console.log('Audio context not supported:', e);
+      }
+    }
+
+    function stopSiren() {
+      try {
+        if (sirenOscillator) {
+          sirenOscillator.stop();
+          sirenOscillator.disconnect();
+          sirenOscillator = null;
+        }
+        if (sirenGain) {
+          sirenGain.disconnect();
+          sirenGain = null;
+        }
+      } catch (e) {
+        // Already stopped
+      }
+    }
+
+    // ===================================
+    // COUNTDOWN TIMER FOR WAR MODE
+    // ===================================
+    let countdownInterval = null;
+
+    function startCountdown(minutes = 5) {
+      let seconds = minutes * 60;
+      const alertText = document.getElementById('warAlertText');
+
+      if (countdownInterval) clearInterval(countdownInterval);
+
+      // FIX: Create separate timer element positioned at top-right
+      let timerElement = document.getElementById('warCountdownTimer');
+      if (!timerElement) {
+        timerElement = document.createElement('div');
+        timerElement.id = 'warCountdownTimer';
+        timerElement.className = 'countdown-timer';
+        document.body.appendChild(timerElement);
+      }
+
+      countdownInterval = setInterval(() => {
+        if (seconds <= 0) {
+          clearInterval(countdownInterval);
+          if (timerElement) timerElement.remove();
+          return;
+        }
+
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        // Update alert and timer separately
+        alertText.innerHTML = `<div class="war-alert-main">CẢNH BÁO<br>PHÁT HIỆN TẬP KÍCH ĐƯỜNG KHÔNG</div>`;
+        timerElement.textContent = timeStr;
+
+        seconds--;
+      }, 1000);
+    }
+
+    function stopCountdown() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      // FIX: Clean up timer element
+      const timerElement = document.getElementById('warCountdownTimer');
+      if (timerElement) {
+        timerElement.remove();
+      }
+    }
+
+    // ===================================
+    // WAR MODE FUNCTIONALITY (UPDATED)
+    // ===================================
+    let isWarMode = false;
+    const warModeState = {
+      isActive: false,
+      radarSpeedMultiplier: 1
+    };
+
+    function toggleWarMode() {
+      isWarMode = !isWarMode;
+      const body = document.body;
+      const warSwitch = document.getElementById('warModeSwitch');
+      const alarmOverlay = document.getElementById('warAlarmOverlay');
+      const alertText = document.getElementById('warAlertText');
+
+      if (isWarMode) {
+        // Activate War Mode
+        body.classList.add('war-mode');
+        warSwitch.classList.add('active');
+        warModeState.isActive = true;
+
+        // Play siren and show visual effects
+        playSiren(4);
+        alarmOverlay.classList.add('active');
+        alertText.classList.add('active');
+
+        // Start countdown timer (5 minutes)
+        startCountdown(5);
+
+        // Change radar speed
+        const radarSweep = document.querySelector('.radar-sweep');
+        if (radarSweep) {
+          radarSweep.style.animationDuration = '2s';
+        }
+
+        // Swap content to war mode
+        swapContentToWarMode();
+
+        // Add more hotspots (animated)
+        addExtraHotspots();
+
+        // Animate first extra hotspot attack
+        setTimeout(() => {
+          const hotspot = document.getElementById('warHotspot1');
+          if (hotspot) {
+            hotspot.classList.add('attacking');
+          }
+        }, 500);
+
+        // Hide overlay and alert text after 3 seconds
+        setTimeout(() => {
+          alarmOverlay.classList.remove('active');
+          alertText.classList.remove('active');
+        }, 3000);
+      } else {
+        // Deactivate War Mode (Peace Mode)
+        body.classList.remove('war-mode');
+        warSwitch.classList.remove('active');
+        warModeState.isActive = false;
+
+        // Stop siren and countdown
+        stopSiren();
+        stopCountdown();
+        alarmOverlay.classList.remove('active');
+        alertText.classList.remove('active');
+
+        // Reset radar speed
+        const radarSweep = document.querySelector('.radar-sweep');
+        if (radarSweep) {
+          radarSweep.style.animationDuration = '4s';
+        }
+
+        // Swap content back to peace mode
+        swapContentToPeaceMode();
+
+        // Remove extra hotspots
+        removeExtraHotspots();
+      }
+    }
+
+    function swapContentToWarMode() {
+      const elements = document.querySelectorAll('[data-peace]');
+      elements.forEach(el => {
+        const warText = el.getAttribute('data-war');
+        if (warText) {
+          // FIX: Use innerHTML instead of textContent to preserve HTML formatting
+          el.innerHTML = warText;
+          el.style.color = '#ffffff';
+        }
+      });
+    }
+
+    function swapContentToPeaceMode() {
+      const elements = document.querySelectorAll('[data-peace]');
+      elements.forEach(el => {
+        const peaceText = el.getAttribute('data-peace');
+        if (peaceText) {
+          // FIX: Use innerHTML instead of textContent to preserve HTML formatting
+          el.innerHTML = peaceText;
+          el.style.color = '';
+        }
+      });
+    }
+
+    function addExtraHotspots() {
+      const radarContainer = document.querySelector('.radar-container');
+      if (!radarContainer || document.getElementById('warHotspot1')) return; // Already added
+
+      const positions = [
+        { top: '15%', left: '40%', sector: '4' },
+        { top: '70%', left: '50%', sector: '5' },
+        { top: '35%', left: '20%', sector: '6' }
+      ];
+
+      positions.forEach((pos, idx) => {
+        const hotspot = document.createElement('div');
+        hotspot.id = `warHotspot${idx + 1}`;
+        hotspot.className = 'map-hotspot';
+        hotspot.setAttribute('data-sector', pos.sector);
+        hotspot.setAttribute('data-status', 'active');
+        hotspot.style.top = pos.top;
+        hotspot.style.left = pos.left;
+        hotspot.innerHTML = '<div class="hotspot-pulse"></div><div class="hotspot-dot"></div>';
+        radarContainer.appendChild(hotspot);
+
+        hotspot.addEventListener('click', () => {
+          const sectorNum = hotspot.getAttribute('data-sector');
+          // Trigger modal or alert
+          console.log('War hotspot clicked:', sectorNum);
+        });
+      });
+    }
+
+    function removeExtraHotspots() {
+      for (let i = 1; i <= 3; i++) {
+        const hotspot = document.getElementById(`warHotspot${i}`);
+        if (hotspot) {
+          hotspot.remove();
+        }
+      }
+    }
+
+    // ===================================
+    // KEYBOARD NAVIGATION
+    // ===================================
+    function initKeyboardNavigation() {
+      const tabs = ['overview', 'objectives', 'resources', 'radar'];
+      let currentTabIndex = 0;
+
+      document.addEventListener('keydown', (e) => {
+        const contentModal = document.getElementById('contentModal');
+        const sectorModal = document.getElementById('sectorModal');
+        const isRadarTab = document.getElementById('radar').classList.contains('active');
+
+        // Quiz Keyboard Controls (Only in Radar Tab)
+        if (isRadarTab && !quizState.isGameOver && !quizState.isShowingResult) {
+          const key = e.key.toLowerCase();
+          if (key === 'a' || key === '1') handleQuizAnswer(0);
+          if (key === 'b' || key === '2') handleQuizAnswer(1);
+          if (key === 'c' || key === '3') handleQuizAnswer(2);
+          if (key === 'd' || key === '4') handleQuizAnswer(3);
+          if (key === ' ') {
+            e.preventDefault();
+            quizState.isPaused ? resumeQuiz() : pauseQuiz();
+          }
+        }
+
+        if (isRadarTab && quizState.isShowingResult && e.key === 'Enter') {
+          e.preventDefault();
+          nextQuestion();
+        }
+
+        if (isRadarTab && quizState.isGameOver && e.key === ' ') {
+          e.preventDefault();
+          resetQuiz();
+        }
+
+        // Tab navigation with Arrow Keys
+        if (!contentModal.classList.contains('active') && !sectorModal.classList.contains('active')) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            currentTabIndex = (currentTabIndex + 1) % tabs.length;
+            const navItem = document.querySelector(`[data-tab="${tabs[currentTabIndex]}"]`);
+            if (navItem) navItem.click();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            currentTabIndex = (currentTabIndex - 1 + tabs.length) % tabs.length;
+            const navItem = document.querySelector(`[data-tab="${tabs[currentTabIndex]}"]`);
+            if (navItem) navItem.click();
+          }
+        }
+
+        // Space to close modals (if not in radar tab or if modal is open)
+        if (e.key === ' ' && e.target === document.body) {
+          if (contentModal && contentModal.classList.contains('active')) {
+            e.preventDefault();
+            document.getElementById('contentModalCloseBtn').click();
+          } else if (sectorModal && sectorModal.classList.contains('active')) {
+            e.preventDefault();
+            document.getElementById('modalCloseBtn').click();
+          }
+        }
+
+        // War Mode toggle with Ctrl+W
+        if (e.ctrlKey && e.key === 'w') {
+          e.preventDefault();
+          document.getElementById('warModeSwitch').click();
+        }
+      });
+    }
+
+
+    // ===================================
+    // TAB SWITCHING FUNCTIONALITY
+    // ===================================
+    function initTabSwitching() {
+      const navItems = document.querySelectorAll('.nav-item');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+
+          const tabName = item.getAttribute('data-tab');
+
+          navItems.forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+
+          tabContents.forEach(tab => tab.classList.remove('active'));
+          const activeTab = document.getElementById(tabName);
+          if (activeTab) {
+            activeTab.classList.add('active');
+          }
+
+          // Game Logic: Start/Pause based on tab
+          if (tabName === 'radar') {
+            if (quizState.isGameOver) {
+              resetQuiz();
+            } else if (quizState.currentQuestionIndex === -1) {
+              startQuiz();
+            } else {
+              resumeQuiz();
+            }
+          } else {
+            pauseQuiz();
+          }
+        });
+      });
+    }
+
+    // ===================================
+    // LIVE CLOCK DISPLAY
+    // ===================================
+    function initClock() {
+      function updateTime() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+
+        const timeDisplay = document.getElementById('currentTime');
+        if (timeDisplay) {
+          timeDisplay.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+      }
+
+      updateTime();
+      setInterval(updateTime, 1000);
+    }
+
+    // ===================================
+    // WAR MODE SWITCH INITIALIZATION
+    // ===================================
+    function initWarModeSwitch() {
+      const warSwitch = document.getElementById('warModeSwitch');
+      if (warSwitch) {
+        warSwitch.addEventListener('click', (e) => {
+          e.preventDefault();
+          toggleWarMode();
+        });
+      }
+    }
+
+    // ===================================
+    // MODAL POPUP FUNCTIONALITY
+    // ===================================
+
+    // Sector data for modal content
+    const sectorData = {
+      "1": {
+        title: "Khu vực Phòng vệ I",
+        status: "standby",
+        statusClass: "CHUẨN BỊ",
+        sectorId: "SEC-001",
+        statusText: "Trong tình trạng chuẩn bị",
+        shelters: "5 Công trình",
+        capacity: "8,200 Người",
+        description: "Vùng công nghiệp phía bắc với các vọng quan sát trên cao. Được trang bị khí tài quang học và trang thiết bị trinh sát. Lực lượng dân quân tự vệ phối hợp với bộ đội địa phương phòng thủ độ cao thấp. Hệ thống báo động bao gồm còi, loa với thời gian sơ tán 2-4 phút.",
+        facilities: [
+          "Vọng Đảo Quan sát Núi - Nhân sự: 120",
+          "Hầm trú ẩn Phức hợp Công nghiệp - Sức chứa: 2,500",
+          "Hầm trú ẩn Trung tâm Cộng đồng - Sức chứa: 1,800",
+          "Công trình Khẩn cấp Sân vận động - Sức chứa: 2,200",
+          "Khu bảo vệ Bệnh viện - Sức chứa: 1,700"
+        ]
+      },
+      "2": {
+        title: "Khu vực Phòng vệ II",
+        status: "active",
+        statusClass: "HOẠT ĐỘNG",
+        sectorId: "SEC-002",
+        statusText: "Cảnh báo hoạt động",
+        shelters: "8 Công trình",
+        capacity: "12,500 Người",
+        description: "Khu vực hạ tầng quan trọng bao gồm khu dân cư, bệnh viện và trường học. Thiết lập các tuyến sơ tán dài hạn cho đối tượng không chiến đấu. Lực lượng dân quân được trang bị súng máy phòng không để phòng thủ trực thăng và UAV. Các cơ sở y tế hoạt động theo hệ thống ba tầng.",
+        facilities: [
+          "Tháp Quan sát Cao tầng - Nhân sự: 85",
+          "Phức hợp Ngầm Trung tâm - Sức chứa: 3,500",
+          "Mạng lưới Ga Metro - Sức chứa: 4,200",
+          "Hầm trú ẩn Trường học Gia cố - Sức chứa: 2,800",
+          "Trạm Y tế Khẩn cấp - Sức chứa: 2,000"
+        ]
+      },
+      "3": {
+        title: "Khu vực Phòng vệ III",
+        status: "active",
+        statusClass: "HOẠT ĐỘNG",
+        sectorId: "SEC-003",
+        statusText: "Cảnh báo hoạt động",
+        shelters: "10 Công trình",
+        capacity: "15,800 Người",
+        description: "Khu vực chiến lược trung tâm thành phố với mạng lưới phòng vệ toàn diện. Trung tâm phối hợp giữa Bộ đội địa phương, Biên phòng và Dân quân. Được trang bị để thực hiện cứu sập, cứu hoả, khắc phục hạ tầng. Vật tư khẩn cấp và đội y tế sẵn sàng ứng phó ngay sau tập kích.",
+        facilities: [
+          "Trung tâm Quan sát Chỉ huy - Nhân sự: 150",
+          "Hầm Công trình Chính phủ - Sức chứa: 4,500",
+          "Trung tâm Giao thông Ngầm - Sức chứa: 3,800",
+          "Hầm trú ẩn Khu Thương mại - Sức chứa: 3,200",
+          "Hầm Bãi đỗ Nhiều tầng - Sức chứa: 2,500",
+          "Khu Khẩn cấp Cơ sở Công cộng - Sức chứa: 1,800"
+        ]
+      }
+    };
+
+    const contentData = {
+      "peace-activities": {
+        layoutType: 'layout-split',
+        title: "Hoạt động Thời bình",
+        description: "Trong chiến tranh hiện đại, phòng không nhân dân ra đời nhằm bảo vệ tính mạng, tài sản và sự ổn định của đất nước ngay từ thời bình.",
+        mainImagePeace: `<img src="assets/IMG_4332.JPG" alt="Nền tảng Quốc phòng">`,
+        mainImageWar: `<img src="assets/IMG_4327.JPG" alt="Sẵn sàng Vệ quốc">`,
+        bullets: [
+          {
+            shortTitle: "Ban Chỉ đạo & Kế hoạch",
+            detailText: "Hoạt động phòng không nhân dân được tổ chức và triển khai chặt chẽ ngay từ thời bình. Việc thành lập Ban Chỉ đạo từ Trung ương đến địa phương (tỉnh, huyện, xã) và xây dựng kế hoạch sát với đặc điểm địa bàn giúp các địa phương luôn chủ động, tránh bị động, bất ngờ. Thời bình chính là giai đoạn chuẩn bị quan trọng nhất để giảm thiểu tối đa tổn thất khi có chiến tranh xảy ra.",
+            mediaPeace: `<img src="assets/IMG_4325.JPG" alt="Ban chỉ đạo">`,
+            mediaWar: `<img src="assets/IMG_4326.JPG" alt="Ban chỉ đạo thời chiến">`
+          },
+          {
+            shortTitle: "Xây dựng công trình",
+            detailText: "Các công trình phòng không nhân dân cần được chú trọng xây dựng, bao gồm: đài quan sát phát hiện máy bay địch; hệ thống báo động (còi, loa); hầm trú ẩn tại trường học, cơ quan, nhà máy; khu vực sơ tán và trận địa phòng không. Việc chủ động đào hầm hào, dựng chòi gác khắp nơi thể hiện tinh thần sáng tạo và ý chí kiên cường của nhân dân trong sự nghiệp bảo vệ Tổ quốc.",
+            mediaPeace: `<img src="assets/dao hao.jpg" alt="Xây dựng hầm hào">`,
+            mediaWar: `<img src="assets/dao hao.jpg" alt="Mạng lưới hào chiến đấu">`
+          },
+          {
+            shortTitle: "Huấn luyện & Diễn tập",
+            detailText: "Lực lượng chuyên môn được huấn luyện kỹ năng quan sát, báo động, ngụy trang, sơ tán, cứu hộ và phối hợp chiến đấu. Các địa phương tổ chức diễn tập phòng không nhân dân kết hợp diễn tập khu vực phòng thủ để rèn luyện kỹ năng xử lý tình huống thực tế, nâng cao khả năng sẵn sàng chiến đấu và giúp nhân dân không bị lúng túng khi có sự cố.",
+            mediaPeace: `<img src="assets/IMG_4347.JPG" alt="Huấn luyện dân quân">`,
+            mediaWar: `<img src="assets/IMG_4348.JPG" alt="Diễn tập thực chiến">`
+          },
+          {
+            shortTitle: "Tuyên truyền giáo dục",
+            detailText: "Công tác tuyên truyền giúp nhân dân hiểu rõ vai trò của phòng không nhân dân; nắm vững cách nhận biết tín hiệu báo động, kỹ năng trú ẩn an toàn và cách xử lý khẩn cấp. Nhận thức đúng đắn và kiến thức cơ bản của toàn dân là nền tảng vững chắc để nhân lên sức mạnh của thế trận phòng không.",
+            mediaPeace: `<img src="assets/IMG_4345.JPG" alt="Tuyên truyền giáo dục">`,
+            mediaWar: `<img src="assets/IMG_4346.JPG" alt="Thông báo báo động">`
+          }
+        ]
+      },
+      reconnaissance: {
+        layoutType: 'layout-split',
+        title: "Trinh sát & Hệ thống báo động",
+        description: "Phát hiện sớm dấu hiệu tiến công đường không để kịp thời ứng phó.",
+        mainImagePeace: `<img src="assets/trinhsat_tamquantrongcuatrinhsat.jpg" alt="Hệ thống Radar cảnh giới">`,
+        mainImageWar: `<img src="assets/trinhsat_baodongtoandan.jpg" alt="Báo động khẩn cấp">`,
+        bullets: [
+          {
+            shortTitle: "Vai trò đặc biệt quan trọng",
+            detailText: "Công tác <span class='hl-yellow'>trinh sát, quan sát</span> giữ vai trò sống còn vì giúp phát hiện sớm âm mưu, thủ đoạn và hướng tiến công của địch từ trên không. Đảm bảo sự <span class='hl-green'>chủ động hoàn toàn</span> trong thế trận phòng không.",
+            mediaPeace: `<img src="assets/trinhsat_tamquantrongcuatrinhsat.jpg" alt="Tầm quan trọng của trinh sát">`,
+            mediaWar: `<img src="assets/trinhsat_tamquantrongcuatrinhsat.jpg" alt="Tầm quan trọng của trinh sát">`
+          },
+          {
+            shortTitle: "Bố trí vọng quan sát",
+            detailText: "Các vọng quan sát được bố trí tại những vị trí <span class='hl-green'>cao và thoáng</span> như đỉnh núi, nhà cao tầng, tháp nước... nhằm đảm bảo tầm nhìn rộng và khả năng phát hiện nhanh mục tiêu.",
+            mediaPeace: `<img src="assets/trinhsat_botrilucluong.jpg" alt="Bố trí lực lượng">`,
+            mediaWar: `<img src="assets/trinhsat_botrilucluong.jpg" alt="Bố trí lực lượng">`
+          },
+          {
+            shortTitle: "Hệ thống báo động",
+            detailText: "Khi phát hiện mục tiêu, lập tức báo động qua hệ thống thống nhất: <span class='hl-red'>còi, loa truyền thanh, kẻng...</span> để nhân dân kịp thời ẩn nấp. Sự phối hợp chặt chẽ giúp <span class='hl-yellow'>giảm thiểu tối đa thương vong</span>.",
+            mediaPeace: `<img src="assets/trinhsat_baodongtoandan.jpg" alt="Báo động toàn dân">`,
+            mediaWar: `<img src="assets/trinhsat_baodongtoandan.jpg" alt="Báo động toàn dân">`
+          }
+        ]
+      },
+      evacuation: {
+        layoutType: 'layout-split',
+        title: "Sơ tán & Phân tán",
+        description: "Biện pháp cấp bách nhằm hạn chế tối đa thiệt hại về người và của.",
+        mainImagePeace: `<img src="assets/daihan.PNG" alt="Kế hoạch Di tản an toàn">`,
+        mainImageWar: `<img src="assets/dao hao.jpg" alt="Đào hào phòng thủ">`,
+        bullets: [
+          {
+            shortTitle: "Sơ tán dài hạn",
+            detailText: "Áp dụng đối với <span class='hl-green'>trẻ em, người già, phụ nữ mang thai</span> và người không trực tiếp chiến đấu.<br><br>• Cơ quan, nhà máy di chuyển đến nơi an toàn.<br>• Vẫn duy trì hoạt động để <span class='hl-yellow'>bảo toàn lực lượng</span> và nhịp độ sản xuất.",
+            mediaPeace: `<img src="assets/daihan.PNG" alt="Sơ tán dài hạn">`,
+            mediaWar: `<img src="assets/daihan.PNG" alt="Sơ tán dài hạn">`
+          },
+          {
+            shortTitle: "Sơ tán khẩn cấp",
+            detailText: "Triển khai khi có nguy cơ bị đánh phá ngay lập tức.<br><br>• Yêu cầu tổ chức <span class='hl-red'>nhanh gọn</span>.<br>• Có phương án dự phòng rõ ràng.<br>• Tránh gây hoảng loạn trong nhân dân.",
+            mediaPeace: `<img src="assets/khancap.PNG" alt="Sơ tán khẩn cấp">`,
+            mediaWar: `<img src="assets/khancap.PNG" alt="Sơ tán khẩn cấp">`
+          },
+          {
+            shortTitle: "Sơ tán tại chỗ",
+            detailText: "Áp dụng cho lực lượng bám trụ địa bàn trọng điểm.<br><br>• Thực hiện <span class='hl-yellow'>phân tán mật độ</span> dân cư.<br>• Sẵn sàng nhiệm vụ đánh trả.<br>• Khắc phục hậu quả ngay sau khi địch đánh phá.",
+            mediaPeace: `<img src="assets/phantanlucluong.PNG" alt="Phân tán mật độ">`,
+            mediaWar: `<img src="assets/phantanlucluong.PNG" alt="Phân tán mật độ">`
+          }
+        ]
+      },
+      combat: {
+        layoutType: 'layout-reverse',
+        title: "Hoạt động Đánh địch",
+        description: "Kết hợp sức mạnh toàn dân nhằm đánh bại cuộc tiến công đường không.",
+        mainImagePeace: `<img src="assets/Hoạtdộngdánhđịch5.jpg" alt="Lực lượng dân quân">`,
+        mainImageWar: `<img src="assets/Hoạtdộngdánhđịch1.jpg" alt="Chiến đấu">`,
+        bullets: [
+          {
+            shortTitle: "Nhiệm vụ trung tâm",
+            detailText: "Đánh địch trên không là nhiệm vụ <span class='hl-red'>trung tâm</span> trong thời chiến.<br><br>• Phát huy sức mạnh tổng hợp toàn dân.<br>• Kết hợp lực lượng chuyên trách với lực lượng tại chỗ.<br>• Quyết tâm bảo vệ an ninh địa bàn.",
+            mediaPeace: `<img src="assets/Hoạtdộngdánhđịch4.jpg" alt="Nhiệm vụ trung tâm">`,
+            mediaWar: `<img src="assets/Hoạtdộngdánhđịch1.jpg" alt="Khai hỏa">`
+          },
+          {
+            shortTitle: "Lưới lửa phòng không",
+            detailText: "Bộ đội địa phương, dân quân tự vệ, biên phòng phối hợp:<br><br>• Sử dụng súng máy phòng không, súng bộ binh.<br>• Tạo thành <span class='hl-yellow'>lưới lửa rộng khắp</span>.<br>• Bắn máy bay bay thấp và phương tiện bay của địch.",
+            mediaPeace: `<img src="assets/Hoạtdộngdánhđịch5.jpg" alt="Phối hợp tác chiến">`,
+            mediaWar: `<img src="assets/Hoạtdộngdánhđịch2.jpg" alt="Lưới lửa phòng không">`
+          },
+          {
+            shortTitle: "Vây bắt giặc lái",
+            detailText: "Khi máy bay bị bắn rơi hoặc giặc lái nhảy dù:<br><br>• Toàn dân lập tức tổ chức <span class='hl-red'>vây bắt</span>.<br>• Sử dụng mọi phương tiện sẵn có.<br>• Thể hiện tinh thần đoàn kết và <span class='hl-green'>quyết chiến quyết thắng</span>.",
+            mediaPeace: `<img src="assets/Hoạtdộngdánhđịch3.png" alt="Vây bắt đối tượng">`,
+            mediaWar: `<img src="assets/Hoạtdộngdánhđịch1.jpg" alt="Bắt sống đối tượng">`
+          }
+        ]
+      },
+      recovery: {
+        layoutType: 'layout-split',
+        title: "Khắc phục & Ổn định",
+        description: "Hoạt động khẩn trương nhằm nhanh chóng ổn định đời sống sau tập kích.",
+        mainImagePeace: `<img src="assets/khắcphucj4 (1).jpg" alt="Nỗ lực phục hồi">`,
+        mainImageWar: `<img src="assets/khắcphucj3.jpg" alt="Hiện trường cứu nạn">`,
+        bullets: [
+          {
+            shortTitle: "Cứu sập công trình",
+            detailText: "Lực lượng <span class='hl-green'>Dân quân tự vệ</span> làm nòng cốt:<br><br>• Tìm kiếm và giải cứu người bị nạn.<br>• Giải phóng mặt bằng đống đổ nát.<br>• Đảm bảo an toàn tính mạng nhân dân.",
+            mediaPeace: `<img src="assets/khắcphucj1.jpg" alt="Giải cứu người bị nạn">`,
+            mediaWar: `<img src="assets/khắcphucj4.jpg" alt="Cứu sập hiện trường">`
+          },
+          {
+            shortTitle: "Cứu thương & Chữa cháy",
+            detailText: "Công tác cứu thương <span class='hl-yellow'>phân tuyến rõ ràng</span>:<br><br>• Sơ cứu tại chỗ đến bệnh viện tuyến trên.<br>• Lực lượng PCCC phối hợp nhân dân dập lửa.<br>• Hạn chế cháy lan và thiệt hại tài sản.",
+            mediaPeace: `<img src="assets/khắcphucj2.webp" alt="Sơ cứu">`,
+            mediaWar: `<img src="assets/khắcphucj3.jpg" alt="Cấp cứu khẩn cấp">`
+          },
+          {
+            shortTitle: "Ổn định đời sống",
+            detailText: "Nhanh chóng <span class='hl-green'>khắc phục hậu quả</span>:<br><br>• Hỗ trợ sửa chữa nhà cửa bị hư hại.<br>• Cung cấp nhu yếu phẩm thiết yếu.<br>• Tinh thần <span class='hl-yellow'>tương thân tương ái</span> giúp dân vượt qua khó khăn.",
+            mediaPeace: `<img src="assets/khắcphucj4 (1).jpg" alt="Hỗ trợ nhân dân">`,
+            mediaWar: `<img src="assets/khắcphucj4.jpg" alt="Nhu yếu phẩm">`
+          }
+        ]
+      },
+      "citizen-responsibility": {
+        layoutType: 'layout-split',
+        title: "Trách nhiệm Công dân",
+        description: "Bảo vệ Tổ quốc chưa bao giờ là nhiệm vụ của riêng quân đội. Phòng không nhân dân chính là minh chứng cho tinh thần ‘toàn dân đánh giặc’.",
+        mainImagePeace: `<img src="assets/IMG_4331.JPG" alt="Dân là gốc">`,
+        mainImageWar: `<img src="assets/IMG_4341.JPG" alt="Thế trận PKND">`,
+        bullets: [
+          {
+            shortTitle: "Chấp hành kỷ cương",
+            detailText: "Chấp hành nghiêm quy định <span class='hl-green'>pháp luật</span> và chỉ đạo của chính quyền. Sự tuân thủ là nền tảng để mọi hoạt động phòng tránh được tổ chức <span class='hl-yellow'>thống nhất và hiệu quả</span>.",
+            mediaPeace: `<img src="assets/IMG_4340.JPG" alt="Chấp hành kỷ cương">`,
+            mediaWar: `<img src="assets/IMG_4341.JPG" alt="Mệnh lệnh chiến đấu">`
+          },
+          {
+            shortTitle: "Tham gia phối hợp",
+            detailText: "Sẵn sàng tham gia các tổ, đội chuyên môn PKND theo yêu cầu địa phương. Thực hiện nhiệm vụ được phân công trong cả <span class='hl-green'>thời bình và thời chiến</span> với tinh thần trách nhiệm cao.",
+            mediaPeace: `<img src="assets/IMG_4342.JPG" alt="Phối hợp lực lượng">`,
+            mediaWar: `<img src="assets/Hoạtdộngdánhđịch5.jpg" alt="Lực lượng tại chỗ">`
+          },
+          {
+            shortTitle: "Huấn luyện & Diễn tập",
+            detailText: "Tham gia hoạt động tuyên truyền, các khóa <span class='hl-yellow'>huấn luyện nghiệp vụ</span> và diễn tập phòng thủ. Giúp người dân luôn chủ động, bình tĩnh, không hoảng mang khi có tình huống khẩn cấp.",
+            mediaPeace: `<img src="assets/IMG_4343.JPG" alt="Huấn luyện PKND">`,
+            mediaWar: `<img src="assets/IMG_4344.PNG" alt="Diễn tập báo động">`
+          },
+          {
+            shortTitle: "Đoàn kết & Tri ân",
+            detailText: "Thăm hỏi, giúp đỡ các gia đình chính sách, gia đình có người trực tiếp chiến đấu. Đây là cách thể hiện <span class='hl-green'>lòng tri ân</span> và truyền thống đoàn kết toàn dân tộc.",
+            mediaPeace: `<img src="assets/IMG_4345.JPG" alt="Tri ân hậu phương">`,
+            mediaWar: `<img src="assets/khắcphucj4 (1).jpg" alt="Đoàn kết dân tộc">`
+          }
+        ]
+      },
+      "student-responsibility": {
+        layoutType: 'layout-split',
+        title: "Trách nhiệm Học sinh",
+        description: "Học sinh – với tư cách là lực lượng nòng cốt trong nhà trường – có những trách nhiệm cụ thể trong việc thực hiện phòng không nhân dân.",
+        mainImagePeace: `<img src="assets/IMG_4346.JPG" alt="Học tập nghiêm túc">`,
+        mainImageWar: `<img src="assets/IMG_4344.PNG" alt="Xuống hầm trường học">`,
+        bullets: [
+          {
+            shortTitle: "Học tập GDQP-AN",
+            detailText: "Trang bị kiến thức cơ bản qua môn <span class='hl-green'>GDQP-AN</span> để hiểu rõ âm mưu của địch và các biện pháp phòng tránh. Học tập nghiêm túc là chuẩn bị kiến thức để bảo vệ <span class='hl-yellow'>bản thân và cộng đồng</span>.",
+            mediaPeace: `<img src="assets/IMG_4346.JPG" alt="Học tập quốc phòng">`,
+            mediaWar: `<img src="assets/IMG_4343.JPG" alt="Kiến thức thời chiến">`
+          },
+          {
+            shortTitle: "Kỹ năng & Tác chiến",
+            detailText: "Tham gia xây dựng hầm hào; học cách <span class='hl-yellow'>ngụy trang</span> (mặc trang phục sẫm màu, đội mũ rơm), sơ tán đúng quy định và nhanh chóng vào nơi trú ẩn khi có báo động.",
+            mediaPeace: `<img src="assets/IMG_4347.JPG" alt="Kỹ năng ngụy trang">`,
+            mediaWar: `<img src="assets/IMG_4348.JPG" alt="Phòng tránh bom đạn">`
+          },
+          {
+            shortTitle: "Bình tĩnh & Khắc phục",
+            detailText: "Dưới mọi tình huống, phải <span class='hl-red'>giữ bình tĩnh</span>, không hoảng loạn. Sau tình huống nguy hiểm, tham gia dọn dẹp, sửa chữa công trình và hỗ trợ cứu nạn trong khả năng.",
+            mediaPeace: `<img src="assets/IMG_4345.JPG" alt="Bình tĩnh xử lý">`,
+            mediaWar: `<img src="assets/khắcphucj4 (1).jpg" alt="Khắc phục hậu quả">`
+          }
+        ]
+      },
+      "historical-context": {
+        layoutType: 'layout-stack',
+        title: "Lịch sử: Hà Nội 1972",
+        description: "Bản hùng ca về tinh thần phòng không nhân dân 12 ngày đêm cuối năm 1972 tại Hà Nội.",
+        mainImagePeace: `<img src="assets/IMG_4348.JPG" alt="Sử liệu 1972">`,
+        mainImageWar: `<img src="assets/Bàihocj4.JPG" alt="Ký ức B-52">`,
+        bullets: [
+          {
+            shortTitle: "Thế trận toàn dân",
+            detailText: "Người dân đào hầm ngay sân nhà; học sinh <span class='hl-green'>đội mũ rơm</span> đi học. Khi còi báo động vang lên, mọi người nhanh chóng xuống hầm, thể hiện kỷ luật phòng tránh tuyệt vời.",
+            mediaPeace: `<img src="assets/IMG_4348.JPG" alt="Ký ức Hà Nội">`,
+            mediaWar: `<img src="assets/IMG_4347.JPG" alt="Trận địa phòng không">`
+          },
+          {
+            shortTitle: "Thắng lợi vang dội",
+            detailText: "Sự phối hợp giữa bộ đội và nhân dân tạo nên thế trận rộng khắp, giúp Hà Nội đứng vững và làm nên chiến thắng <span class='hl-yellow'>'Điện Biên Phủ trên không'</span> huyền thoại.",
+            mediaPeace: `<img src="assets/Bàihocj4.JPG" alt="Hào khí Thăng Long">`,
+            mediaWar: `<img src="assets/Bàihocj5.JPG" alt="Chiến thắng 1972">`
+          },
+          {
+            shortTitle: "Bài học Lòng dân",
+            detailText: "Chiến thắng chứng minh phòng không nhân dân là bài học thực tế nhất về tinh thần <span class='hl-red'>đoàn kết, kỷ luật</span> và lòng yêu nước sâu sắc của dân tộc ta.",
+            mediaPeace: `<img src="assets/Bàihocj1.JPG" alt="Lịch sử ghi dấu">`,
+            mediaWar: `<img src="assets/Bàihocj2.PNG" alt="Sức mạnh lòng Dân">`
+          }
+        ]
+      },
+      "lessons-learned": {
+        layoutType: 'layout-split',
+        title: "Ý nghĩa & Kết luận",
+        description: "Phòng không nhân dân là nhiệm vụ của toàn dân, yêu cầu sự chuẩn bị và ý thức trách nhiệm ngay từ thời bình.",
+        mainImagePeace: `<img src="assets/Bàihocj2.PNG" alt="Ý thức trách nhiệm">`,
+        mainImageWar: `<img src="assets/Bàihocj5.JPG" alt="Sứ mệnh tương lai">`,
+        bullets: [
+          {
+            shortTitle: "Nhiệm vụ của Toàn dân",
+            detailText: "Phòng không nhân dân là nhiệm vụ của <span class='hl-yellow'>toàn dân</span>. Công dân cần chủ động học tập, chấp hành và tham gia tích cực vì an ninh quốc gia.",
+            mediaPeace: `<img src="assets/Bàihocj1.JPG" alt="Thế trận lòng dân">`,
+            mediaWar: `<img src="assets/Bàihocj3.JPG" alt="Quốc phòng toàn dân">`
+          },
+          {
+            shortTitle: "Chủ động từ thời bình",
+            detailText: "Dù sống trong hòa bình, sự <span class='hl-green'>chuẩn bị và ý thức trách nhiệm</span> luôn cần thiết để bảo vệ bầu trời bình yên của Tổ quốc một cách bền vững.",
+            mediaPeace: `<img src="assets/Bàihocj2.PNG" alt="Chuẩn bị thời bình">`,
+            mediaWar: `<img src="assets/Bàihocj4.JPG" alt="Sẵn sàng thời chiến">`
+          },
+          {
+            shortTitle: "Sứ mệnh chung",
+            detailText: "Bảo vệ đất nước không phải là nhiệm vụ của riêng một lực lượng, mà là <span class='hl-red'>trách nhiệm chung</span> của tất cả cơ quan, học sinh và mỗi người dân.",
+            mediaPeace: `<img src="assets/Bàihocj5.JPG" alt="Sứ mệnh lịch sử">`,
+            mediaWar: `<img src="assets/Hoạtdộngdánhđịch1.jpg" alt="Vệ quốc">`
+          }
+        ]
+      }
+    };
+
+    // ===================================
+    // RADAR QUIZ GAME LOGIC
+    // ===================================
+    const quizData = [
+      { q: "Phòng không nhân dân là hoạt động nhằm mục đích chủ yếu nào?", a: ["Phát triển kinh tế đất nước", "Bảo vệ tính mạng, tài sản của nhân dân và đất nước trước tiến công đường không", "Tăng cường giao lưu quốc tế", "Mở rộng lãnh thổ"], correct: 1, lv: 1 },
+      { q: "Ban Chỉ đạo PKND được thành lập ở những cấp nào?", a: ["Chỉ ở Trung ương", "Trung ương và tỉnh", "Trung ương, tỉnh, huyện và xã", "Chỉ ở địa phương"], correct: 2, lv: 1 },
+      { q: "Hoạt động nào thuộc công tác PKND thời bình?", a: ["Tổ chức đánh máy bay địch", "Xây dựng công trình phòng không", "Bắn máy bay bằng súng bộ binh", "Vây bắt giặc lái"], correct: 1, lv: 1 },
+      { q: "Một trong những công trình PKND phổ biến là gì?", a: ["Nhà máy điện", "Hầm trú ẩn", "Đường cao tốc", "Sân vận động"], correct: 1, lv: 1 },
+      { q: "Công tác huấn luyện PKND nhằm mục đích gì?", a: ["Tăng dân số", "Trang bị kiến thức và kỹ năng xử lý tình huống", "Phát triển thương mại", "Quảng bá du lịch"], correct: 1, lv: 1 },
+      { q: "Trong thời chiến, hoạt động nào giúp phát hiện sớm máy bay địch?", a: ["Trinh sát, quan sát", "Sơ tán dân cư", "Cứu hộ cứu nạn", "Chữa cháy"], correct: 0, lv: 2 },
+      { q: "Mục đích của việc sơ tán, phân tán trong thời chiến là gì?", a: ["Tăng sản lượng sản xuất", "Hạn chế thiệt hại khi địch đánh phá", "Thu hút khách du lịch", "Mở rộng thành phố"], correct: 1, lv: 2 },
+      { q: "Lực lượng nào làm nòng cốt trong công tác cứu sập?", a: ["Học sinh", "Dân quân tự vệ", "Công nhân nhà máy", "Nông dân"], correct: 1, lv: 2 },
+      { q: "Một trách nhiệm của công dân trong PKND là gì?", a: ["Không cần tham gia huấn luyện", "Chấp hành quy định về phòng không nhân dân", "Chỉ quan sát mà không hành động", "Chỉ tham gia khi chiến tranh"], correct: 1, lv: 2 },
+      { q: "Việc tuyên truyền giáo dục PKND nhằm mục đích gì?", a: ["Giúp người dân hiểu và biết cách phòng tránh", "Tăng thu nhập", "Phát triển du lịch", "Mở rộng lãnh thổ"], correct: 0, lv: 2 },
+      { q: "Vì sao thời bình được coi là giai đoạn chuẩn bị quan trọng nhất?", a: ["Vì chưa có chiến tranh", "Vì giúp chủ động, giảm thiệt hại khi chiến tranh xảy ra", "Vì chỉ cần tuyên truyền", "Vì chỉ cần xây dựng công trình"], correct: 1, lv: 3 },
+      { q: "Hoạt động nào thể hiện rõ nhất đặc trưng của chiến tranh nhân dân trong PKND?", a: ["Chỉ quân đội tham gia", "Chỉ lực lượng phòng không chuyên nghiệp", "Toàn dân tham gia đánh địch và bảo vệ địa bàn", "Chỉ lực lượng công an"], correct: 2, lv: 3 },
+      { q: "Khi phát hiện máy bay địch, việc báo động nhanh có ý nghĩa gì?", a: ["Giúp nhân dân kịp thời trú ẩn, giảm thương vong", "Làm tăng dân số", "Làm giảm sản xuất", "Làm tăng tiếng ồn"], correct: 0, lv: 3 },
+      { q: "Nội dung nào thể hiện sự phối hợp giữa các lực lượng?", a: ["Mỗi lực lượng hoạt động riêng lẻ", "Chỉ có dân quân tự vệ hoạt động", "Lực lượng chuyên trách phối hợp với toàn dân", "Chỉ quân đội chiến đấu"], correct: 2, lv: 3 },
+      { q: "Khắc phục hậu quả có ý nghĩa chủ yếu nào?", a: ["Nhanh chóng ổn định đời sống nhân dân", "Tăng dân số", "Phát triển du lịch", "Giảm sản xuất"], correct: 0, lv: 3 }
+    ];
+
+    let quizState = {
+      currentQuestionIndex: -1,
+      score: 0,
+      lives: 3,
+      timeLeft: 15,
+      timer: null,
+      isPaused: false,
+      isGameOver: false,
+      isShowingResult: false,
+      completedQuestions: []
+    };
+
+    function initRadarQuiz() {
+      const options = document.querySelectorAll('.quiz-option');
+      options.forEach(opt => {
+        opt.addEventListener('click', () => {
+          const idx = parseInt(opt.getAttribute('data-idx'));
+          handleQuizAnswer(idx);
+        });
+      });
+
+      const skipBtn = document.getElementById('quizSkipBtn');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', nextQuestion);
+      }
+    }
+
+    function startQuiz() {
+      quizState = {
+        currentQuestionIndex: -1,
+        score: 0,
+        lives: 3,
+        timeLeft: 0,
+        timer: null,
+        isPaused: false,
+        isGameOver: false,
+        isShowingResult: false,
+        completedQuestions: []
+      };
+      updateLivesUI();
+      document.getElementById('quizScore').textContent = '0';
+      document.getElementById('quizTimer').textContent = '--';
+      document.getElementById('quizQuestion').textContent = "HỆ THỐNG SẴN SÀNG. HÃY CHỌN MỤC TIÊU TRÊN RADAR ĐỂ KHỞI TẠO ĐÁNH CHẶN.";
+
+      const options = document.querySelectorAll('.quiz-option');
+      options.forEach(opt => {
+        opt.querySelector('.option-text').textContent = "...";
+        opt.className = 'quiz-option';
+      });
+
+      renderRadarTargets();
+    }
+
+    function renderRadarTargets() {
+      const radarContainer = document.querySelector('.radar-quiz-left .radar-container');
+      // Remove old targets
+      radarContainer.querySelectorAll('.radar-target').forEach(t => t.remove());
+
+      quizData.forEach((q, idx) => {
+        const target = document.createElement('div');
+        target.className = `radar-target lv-${q.lv}`;
+        target.id = `target-${idx}`;
+
+        // Pseudo-random but balanced positions
+        const angle = (idx * (360 / quizData.length)) + (Math.random() * 20);
+        const distance = 80 + (Math.random() * 100); // Distance from center
+
+        const x = 225 + Math.cos(angle * Math.PI / 180) * distance;
+        const y = 225 + Math.sin(angle * Math.PI / 180) * distance;
+
+        target.style.left = `${x}px`;
+        target.style.top = `${y}px`;
+
+        target.addEventListener('click', () => {
+          if (!quizState.isShowingResult && !quizState.isGameOver && !quizState.completedQuestions.includes(idx)) {
+            activateQuestion(idx);
+          }
+        });
+
+        radarContainer.appendChild(target);
+      });
+    }
+
+    function activateQuestion(index) {
+      quizState.currentQuestionIndex = index;
+
+      // Highlight active target
+      document.querySelectorAll('.radar-target').forEach(t => t.classList.remove('active'));
+      const activeTarget = document.getElementById(`target-${index}`);
+      if (activeTarget) activeTarget.classList.add('active');
+
+      showQuestion();
+    }
+
+    function showQuestion() {
+      if (quizState.currentQuestionIndex >= quizData.length) {
+        endQuiz(true);
+        return;
+      }
+
+      quizState.isShowingResult = false;
+      quizState.timeLeft = 15;
+      document.getElementById('quizTimer').textContent = quizState.timeLeft;
+      document.getElementById('quizStatusOverlay').classList.remove('active');
+
+      const qData = quizData[quizState.currentQuestionIndex];
+      document.getElementById('quizQuestion').textContent = qData.q;
+      document.getElementById('currentQuestionNum').textContent = quizState.currentQuestionIndex + 1;
+
+      const options = document.querySelectorAll('.quiz-option');
+      options.forEach((opt, idx) => {
+        opt.querySelector('.option-text').textContent = qData.a[idx];
+        opt.className = 'quiz-option'; // Reset classes
+      });
+
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(quizState.timer);
+      quizState.timer = setInterval(() => {
+        if (!quizState.isPaused && !quizState.isShowingResult) {
+          quizState.timeLeft--;
+          document.getElementById('quizTimer').textContent = quizState.timeLeft;
+          if (quizState.timeLeft <= 0) {
+            handleQuizAnswer(-1); // Timeout
+          }
+        }
+      }, 1000);
+    }
+
+    function handleQuizAnswer(selectedIndex) {
+      if (quizState.isShowingResult || quizState.isGameOver) return;
+
+      clearInterval(quizState.timer);
+      quizState.isShowingResult = true;
+      const qData = quizData[quizState.currentQuestionIndex];
+      const isCorrect = selectedIndex === qData.correct;
+      const options = document.querySelectorAll('.quiz-option');
+
+      if (isCorrect) {
+        quizState.score += (100 * qData.lv) + (quizState.timeLeft * 10);
+        quizState.completedQuestions.push(quizState.currentQuestionIndex);
+        document.getElementById('quizScore').textContent = quizState.score;
+        if (selectedIndex !== -1) options[selectedIndex].classList.add('correct');
+
+        // Mark radar target as completed
+        const target = document.getElementById(`target-${quizState.currentQuestionIndex}`);
+        if (target) {
+          target.classList.remove('active');
+          target.classList.add('completed');
+        }
+
+        showStepResult("MỤC TIÊU ĐÃ BỊ TIÊU DIỆT", "success", "Nhấn [ENTER] để chọn mục tiêu mới");
+        playBeep(800, 0.1);
+
+        if (quizState.completedQuestions.length === quizData.length) {
+          setTimeout(() => endQuiz(true), 1500);
+        }
+      } else {
+        quizState.lives--;
+        updateLivesUI();
+
+        // Mark radar target as failed (and disable)
+        const target = document.getElementById(`target-${quizState.currentQuestionIndex}`);
+        if (target) {
+          target.classList.remove('active');
+          target.classList.add('failed');
+        }
+        quizState.completedQuestions.push(quizState.currentQuestionIndex);
+
+        let errorMsg = "CẢNH BÁO VA CHẠM";
+        if (quizState.lives === 2) errorMsg = "BẠN ĐÃ BỊ ĐÁNH DẤU";
+        else if (quizState.lives === 1) errorMsg = "BẠN ĐÃ BỊ PHÁT HIỆN";
+        else if (quizState.lives === 0) errorMsg = "BẠN ĐÃ BỊ TIÊU DIỆT";
+
+        if (selectedIndex !== -1) options[selectedIndex].classList.add('wrong');
+        options[qData.correct].classList.add('correct');
+
+        showStepResult(errorMsg, "danger", "Hệ thống phòng thủ bị xuyên thủng!");
+
+        // Show skip button for wrong answers
+        const skipBtn = document.getElementById('quizSkipBtn');
+        if (skipBtn) {
+          skipBtn.style.display = 'block';
+          skipBtn.textContent = (quizState.lives <= 0) ? "KẾT THÚC" : "TIẾP THEO";
+        }
+
+        triggerRedFlash();
+        playBeep(200, 0.3);
+      }
+    }
+
+    function nextQuestion() {
+      if (quizState.isGameOver) return;
+
+      if (quizState.lives <= 0) {
+        endQuiz(false);
+        return;
+      }
+
+      if (quizState.completedQuestions.length === quizData.length) {
+        endQuiz(true);
+        return;
+      }
+
+      quizState.isShowingResult = false;
+      document.getElementById('quizStatusOverlay').classList.remove('active');
+      document.getElementById('quizQuestion').textContent = "HÃY CHỌN MỤC TIÊU TIẾP THEO TRÊN RADAR...";
+      document.getElementById('quizTimer').textContent = "--";
+
+      const options = document.querySelectorAll('.quiz-option');
+      options.forEach(opt => {
+        opt.querySelector('.option-text').textContent = "...";
+        opt.className = 'quiz-option';
+      });
+
+      // Hide skip button
+      const skipBtn = document.getElementById('quizSkipBtn');
+      if (skipBtn) skipBtn.style.display = 'none';
+    }
+
+    function updateLivesUI() {
+      const container = document.getElementById('quizLives');
+      if (!container) return;
+      container.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const heart = document.createElement('i');
+        heart.className = i < quizState.lives ? 'fas fa-shield-halved' : 'fas fa-shield-blank';
+        heart.style.opacity = i < quizState.lives ? '1' : '0.3';
+        container.appendChild(heart);
+      }
+    }
+
+    function showStepResult(msg, type, sub) {
+      const overlay = document.getElementById('quizStatusOverlay');
+      const msgEl = document.getElementById('statusMsg');
+      const subEl = document.getElementById('statusSub');
+
+      if (!overlay || !msgEl || !subEl) return;
+
+      msgEl.textContent = msg;
+      msgEl.className = `status-msg ${type}`;
+      subEl.textContent = sub;
+      overlay.classList.add('active');
+    }
+
+    function pauseQuiz() {
+      if (quizState.isGameOver || quizState.isShowingResult || quizState.currentQuestionIndex === -1) return;
+      quizState.isPaused = true;
+      showStepResult("HỆ THỐNG ĐANG PHÂN TÍCH", "warning", "Dữ liệu đang được xử lý... Nhấn [SPACE] để tiếp tục");
+    }
+
+    function resumeQuiz() {
+      quizState.isPaused = false;
+      const overlay = document.getElementById('quizStatusOverlay');
+      if (overlay) overlay.classList.remove('active');
+    }
+
+    function endQuiz(isWin) {
+      quizState.isGameOver = true;
+      clearInterval(quizState.timer);
+      const title = isWin ? "NHIỆM VỤ HOÀN THÀNH" : "THẤT BẠI TRẬN ĐỊA";
+      const color = isWin ? "success" : "danger";
+      const sub = `Tổng điểm: ${quizState.score}. Nhấn [SPACE] để tái khởi động hệ thống.`;
+      showStepResult(title, color, sub);
+    }
+
+    function resetQuiz() {
+      startQuiz();
+    }
+
+    function triggerRedFlash() {
+      const overlay = document.getElementById('warAlarmOverlay');
+      if (overlay) {
+        overlay.classList.add('active');
+        setTimeout(() => overlay.classList.remove('active'), 1000);
+      }
+    }
+
+    function playBeep(freq, duration) {
+      try {
+        const ctx = initAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) { console.log("Audio disabled"); }
+    }
+
+    function initModal() {
+      const modal = document.getElementById('sectorModal');
+      const modalClose = document.getElementById('modalClose');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const hotspots = document.querySelectorAll('.map-hotspot:not(#warHotspot1):not(#warHotspot2):not(#warHotspot3)');
+
+      // Open modal when hotspot is clicked
+      hotspots.forEach(hotspot => {
+        hotspot.addEventListener('click', () => {
+          const sectorNum = hotspot.getAttribute('data-sector');
+          const data = sectorData[sectorNum];
+
+          if (data) {
+            updateModalContent(data);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+          }
+        });
+      });
+
+      // Close modal functions
+      const closeModal = () => {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      };
+
+      modalClose.addEventListener('click', closeModal);
+      modalCloseBtn.addEventListener('click', closeModal);
+
+      // Close modal when clicking outside the modal content
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      // Close modal with Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closeModal();
+        }
+      });
+    }
+
+    /**
+     * Updates modal content with sector-specific data
+     * @param {Object} data - Sector information object
+     */
+    function updateModalContent(data) {
+      // Update modal elements
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalStatus').textContent = data.statusClass;
+      document.getElementById('modalSector').textContent = data.sectorId;
+      document.getElementById('modalStatusText').textContent = data.statusText;
+      document.getElementById('modalDescription').textContent = data.description;
+
+      // Update status badge color
+      const statusBadge = document.getElementById('modalStatus');
+      if (data.status === 'active') {
+        statusBadge.style.backgroundColor = 'var(--warning-red)';
+      } else {
+        statusBadge.style.backgroundColor = 'var(--alert-orange)';
+      }
+
+      // Update facilities list
+      const facilitiesList = document.getElementById('modalFacilities');
+      facilitiesList.innerHTML = data.facilities
+        .map(facility => `<li><i class="fas fa-check-circle"></i> ${facility}</li>`)
+        .join('');
+    }
+
+    // ===================================
+    // INTERSECTION OBSERVER FOR ANIMATIONS
+    // ===================================
+    function initScrollAnimations() {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      // Observe cards and sections
+      const animatedElements = document.querySelectorAll(
+        '.overview-card, .objective-item, .resource-card'
+      );
+
+      animatedElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+      });
+    }
+
+    // ===================================
+    // HOMEPAGE FUNCTIONALITY
+    // ===================================
+    function initHomepage() {
+      const homepage = document.getElementById('homepage');
+      const dashboard = document.getElementById('dashboardWrapper');
+      const startBtn = document.getElementById('startButton');
+      const homepageClose = document.getElementById('homepageClose');
+      const sectionCards = document.querySelectorAll('.homepage-section-card');
+
+      const showDashboard = (section = 'overview') => {
+        homepage.style.display = 'none';
+        dashboard.style.display = 'flex';
+
+        const navItem = document.querySelector(`[data-tab="${section}"]`);
+        if (navItem) {
+          navItem.click();
+        }
+      };
+
+      startBtn.addEventListener('click', () => {
+        showDashboard('overview');
+      });
+
+      homepageClose.addEventListener('click', () => {
+        homepage.style.display = 'none';
+        dashboard.style.display = 'flex';
+      });
+
+      sectionCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const section = card.getAttribute('data-section');
+          showDashboard(section);
+        });
+      });
+    }
+
+    // ===================================
+    // CONTENT CARD HOVER & CLICK
+    // ===================================
+    function initContentCards() {
+      const contentCards = document.querySelectorAll('.content-card');
+      const contentModal = document.getElementById('contentModal');
+      const contentModalClose = document.getElementById('contentModalClose');
+      const contentModalCloseBtn = document.getElementById('contentModalCloseBtn');
+      const contentModalTitle = document.getElementById('contentModalTitle');
+      const contentModalDescription = document.getElementById('contentModalDescription');
+
+      contentCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          card.style.transform = 'translateY(-8px)';
+          card.style.boxShadow = '0 12px 24px rgba(0, 0, 0, 0.2)';
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'translateY(0)';
+          card.style.boxShadow = '';
+        });
+
+        card.addEventListener('click', () => {
+          const contentId = card.getAttribute('data-content-id');
+          if (contentData[contentId]) {
+            const data = contentData[contentId];
+            contentModalTitle.textContent = data.title;
+
+            // Dynamic Layout switching
+            const modalBody = document.getElementById('contentModalBody');
+            modalBody.classList.remove('layout-split', 'layout-hero', 'layout-reverse', 'layout-cinematic', 'layout-stack');
+            modalBody.classList.add(data.layoutType || 'layout-split');
+
+            // Bento Mode toggle for student responsibility
+            const modalText = contentModal.querySelector('.content-modal-text');
+            if (contentId === 'student-responsibility') {
+              modalText.classList.add('bento-mode');
+            } else {
+              modalText.classList.remove('bento-mode');
+            }
+
+            const bullets = data.bullets || [];
+            const mainImage = isWarMode ? data.mainImageWar : data.mainImagePeace;
+
+            // 1. Render Accordion
+            let htmlStr = '<div class="accordion-list">';
+            if (bullets && bullets.length > 0) {
+              bullets.forEach((b, idx) => {
+                // Dynamic icons for Bento Mode or standard chevron
+                let iconClass = 'fas fa-chevron-right';
+                if (contentId === 'student-responsibility') {
+                  const bentoIcons = ['fa-graduation-cap', 'fa-vest', 'fa-hand-holding-heart'];
+                  iconClass = `fas ${bentoIcons[idx] || 'fa-star'}`;
+                }
+
+                htmlStr += `
+                  <div class="accordion-item" data-index="${idx}">
+                    <div class="accordion-header">
+                      <i class="${iconClass}"></i>
+                      <span>${b.shortTitle}</span>
+                    </div>
+                    <div class="accordion-content">
+                      <p>${b.detailText}</p>
+                    </div>
+                  </div>
+                `;
+              });
+            } else {
+              htmlStr += `<div class="accordion-item active"><div class="accordion-content" style="max-height:auto; padding:18px"><p>${isWarMode ? (data.fullTextWar || '') : (data.fullTextPeace || '')}</p></div></div>`;
+            }
+            htmlStr += '</div>';
+            contentModalDescription.innerHTML = htmlStr;
+
+            // 2. Render Media (Main + Override)
+            const contentModalMedia = document.getElementById('contentModalMedia');
+            contentModalMedia.innerHTML = `
+              <div class="main-media-group">
+                ${mainImage || '<div class="media-placeholder"><i class="fas fa-file-image"></i><p>Chưa có ảnh</p></div>'}
+              </div>
+              <div class="override-media" id="modalOverrideMedia"></div>
+            `;
+
+            // 3. Setup Accordion Interactions
+            const accordionItems = contentModalDescription.querySelectorAll('.accordion-item');
+            const overrideContainer = document.getElementById('modalOverrideMedia');
+
+            accordionItems.forEach(item => {
+              const header = item.querySelector('.accordion-header');
+              if (header) {
+                header.addEventListener('click', () => {
+                  const isActive = item.classList.contains('active');
+
+                  // Close all other items
+                  accordionItems.forEach(i => i.classList.remove('active'));
+                  overrideContainer.classList.remove('show');
+
+                  if (!isActive) {
+                    item.classList.add('active');
+                    const idx = item.getAttribute('data-index');
+                    const bullet = bullets[idx];
+                    const mediaToOverride = isWarMode ? bullet.mediaWar : bullet.mediaPeace;
+
+                    if (mediaToOverride) {
+                      overrideContainer.innerHTML = mediaToOverride;
+                      // Small delay to trigger transition
+                      setTimeout(() => overrideContainer.classList.add('show'), 10);
+                    }
+                  }
+                });
+              }
+            });
+
+            contentModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+          }
+        });
+      });
+
+      const closeContentModal = () => {
+        contentModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      };
+
+      contentModalClose.addEventListener('click', closeContentModal);
+      contentModalCloseBtn.addEventListener('click', closeContentModal);
+
+      contentModal.addEventListener('click', (e) => {
+        if (e.target === contentModal) {
+          closeContentModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && contentModal.classList.contains('active')) {
+          closeContentModal();
+        }
+      });
+    }
+
+    // ===================================
+    // GLOBAL IMAGE ZOOM (LIGHTBOX)
+    // ===================================
+    function initGlobalImageZoom() {
+      const zoomOverlay = document.getElementById('imageZoomOverlay');
+      const zoomedImage = document.getElementById('zoomedImage');
+      const closeBtn = document.getElementById('imageZoomCloseBtn');
+
+      if (!zoomOverlay || !zoomedImage) return;
+
+      const openZoom = (src) => {
+        zoomedImage.src = src;
+        zoomOverlay.style.display = 'flex';
+        // Small delay to allow display:flex to take effect before adding active class for transition
+        setTimeout(() => zoomOverlay.classList.add('active'), 10);
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeZoom = () => {
+        zoomOverlay.classList.remove('active');
+        // Wait for transition before hiding
+        setTimeout(() => {
+          zoomOverlay.style.display = 'none';
+          zoomedImage.src = '';
+        }, 300);
+        document.body.style.overflow = 'auto';
+      };
+
+      // Delegate click event to all images except those already in zoom overlay
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (target.tagName === 'IMG' && !target.closest('.image-zoom-overlay')) {
+          openZoom(target.src);
+        }
+      });
+
+      // Close events
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeZoom();
+        });
+      }
+
+      zoomOverlay.addEventListener('click', (e) => {
+        if (e.target === zoomOverlay) {
+          closeZoom();
+        }
+      });
+
+      // Keyboard support
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && zoomOverlay.classList.contains('active')) {
+          closeZoom();
+        }
+      });
+
+      // Add zoom cursor styling dynamically
+      const style = document.createElement('style');
+      style.textContent = `
+        img:not(.image-zoom-overlay img) { 
+          cursor: zoom-in !important; 
+        }
+        .image-zoom-overlay.active {
+          cursor: zoom-out;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // ===================================
+    // INITIALIZE ALL FUNCTIONS ON PAGE LOAD
+    // ===================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initHomepage();
+      initTabSwitching();
+      initClock();
+      initWarModeSwitch();
+      initKeyboardNavigation();
+      initModal();
+      initContentCards();
+      initGlobalImageZoom();
+      initRadarQuiz();
+
+      // Full Screen Toggle
+      const fullScreenBtn = document.getElementById('fullScreenBtn');
+      if (fullScreenBtn) {
+        fullScreenBtn.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => {
+              console.error(`Error attempting to enable full-screen mode: ${err.message}`);
+            });
+            fullScreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+          } else {
+            if (document.exitFullscreen) {
+              document.exitFullscreen();
+              fullScreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            }
+          }
+        });
+      }
+
+      console.log('✓ National Defense Education Dashboard - Ready');
+      console.log('✓ Features: War Mode, Keyboard Navigation, Full Screen');
+    });
+  </script>
+  <div class="image-zoom-overlay" id="imageZoomOverlay">
+    <i class="fas fa-times image-zoom-close" id="imageZoomCloseBtn"></i>
+    <img id="zoomedImage" src="" alt="Phóng to">
+  </div>
+  <div class="vibe-watermark">
+    vibe coded bởi tổ 1
+  </div>
+</body>
+
+</html>
